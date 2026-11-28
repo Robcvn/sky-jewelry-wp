@@ -20,6 +20,9 @@ function sky_setup() {
 
 	add_theme_support( 'responsive-embeds' );
 
+	// Square thumbnail for the post cards in the Education menu (64px, at 2x).
+	add_image_size( 'sky-menu-thumb', 128, 128, true );
+
 	register_nav_menus(
 		array(
 			'utility'        => __( 'Header: utility links (Locations, Our Story, Support)', 'sky-jewelry' ),

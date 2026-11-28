@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="icon/Phone">
+<path id="Vector" d="M5.83333 2.5H14.1667V17.5H5.83333V2.5Z" stroke-width="0.75" stroke-miterlimit="10" stroke="#BAA88E"/>
+<path id="Vector_2" d="M9.16667 4.16667H10.8333" stroke-width="0.75" stroke-miterlimit="10" stroke="#BAA88E"/>
+<g id="Vector_3">
+<use xlink:href="#stroke0_0_292" fill="#BAA88E"/>
+<mask id="stroke1_0_292" fill="white">
+<use xlink:href="#stroke0_0_292"/>
+</mask>
+<path d="M10.4167 15.4167C10.4167 15.6468 10.2301 15.8333 10 15.8333C9.76988 15.8333 9.58333 15.6468 9.58333 15.4167C9.58333 15.1865 9.76988 15 10 15C10.2301 15 10.4167 15.1865 10.4167 15.4167Z" stroke-width="1.5" stroke="#BAA88E" mask="url(#stroke1_0_292)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_292" d="M10 15.8333C10.2301 15.8333 10.4167 15.6468 10.4167 15.4167C10.4167 15.1865 10.2301 15 10 15C9.76988 15 9.58333 15.1865 9.58333 15.4167C9.58333 15.6468 9.76988 15.8333 10 15.8333Z"/>
+</defs>
+</svg>

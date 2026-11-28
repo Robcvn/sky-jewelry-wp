@@ -14,4 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/enqueue.php';
 require get_template_directory() . '/inc/helpers.php';
+require get_template_directory() . '/inc/menus.php';
 require get_template_directory() . '/inc/options.php';
+require get_template_directory() . '/inc/forms.php';

@@ -1,0 +1,445 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+// Header: top bar, header rows, contact dropdown, mega menu.
+// Figma: Top Bar 3565:101344 / 7479:101763, Header 3565:101345 / 3587:124573,
+// Mega Menu / Education 3565:99790, contact drop down 6725:45688.
+
+// ---------- Shared small parts ----------
+
+// Uppercase link with a chevron, e.g. "All Education >".
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  @include type-overline-xs-medium;
+  color: $color-leather;
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+// Round, borderless icon button (search, menu).
+.icon-button {
+  @include button-reset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+
+  .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+// "Topic | Apr 30, 2025" line: small caps with a thin rule between items.
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  @include type-overline-xs-medium;
+  color: black-alpha(50);
+}
+
+.meta__item + .meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+
+  &::before {
+    content: '';
+    width: 1px;
+    height: 0.625rem;
+    background: currentColor;
+  }
+}
+
+// ---------- Top bar ----------
+
+.top-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-2 $space-12;
+  background: $color-leather;
+  color: $color-skin;
+
+  @include desktop {
+    padding-inline: $space-6;
+  }
+}
+
+.top-bar__notice {
+  @include type-overline-xs-medium;
+  text-align: center;
+}
+
+.top-bar__contact {
+  position: absolute;
+  top: 0;
+  left: $space-3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem; // 30px
+  height: 1.875rem;
+
+  @include desktop {
+    top: 50%;
+    left: $space-6;
+    width: auto;
+    height: auto;
+    padding-block: $space-2;
+    transform: translateY(-50%);
+  }
+}
+
+.top-bar__contact-text {
+  display: none;
+  @include type-overline-xs-medium;
+  color: $color-ivory;
+
+  @include desktop {
+    display: block;
+  }
+}
+
+.top-bar__contact-icon {
+  .icon {
+    width: 1.0560rem; // the drawn icon is 16.9 x 17.2 inside a 20px box
+    height: auto;
+  }
+
+  @include desktop {
+    display: none;
+  }
+}
+
+// ---------- Header rows ----------
+
+.site-header {
+  position: relative;
+  z-index: 50;
+  background: $color-ivory;
+}
+
+.site-header__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.5rem; // 56px
+  border-bottom: 1px solid $color-leather;
+
+  @include desktop {
+    justify-content: space-between;
+    height: 4rem; // 64px
+    padding: $space-2 $space-6;
+  }
+}
+
+.site-logo {
+  display: block;
+
+  img {
+    width: 8.7656rem; // 140.25px on mobile
+    height: 1.125rem; // 18px
+
+    @include desktop {
+      width: 10rem; // 160px
+      height: 1.25rem; // 20px
+    }
+  }
+}
+
+// Utility links (desktop): Locations, Our Story, Support.
+.utility-nav {
+  display: none;
+
+  @include desktop {
+    display: flex;
+    width: 31.25rem; // 500px, so the logo sits in the middle
+  }
+}
+
+.utility-nav__list {
+  @include list-reset;
+  display: flex;
+  align-items: center;
+  gap: $space-10;
+}
+
+.utility-nav__link {
+  @include button-reset;
+  display: flex;
+  padding-block: $space-1;
+  @include type-overline-xs-medium;
+  color: $color-leather;
+
+  &[aria-current='page'] {
+    color: $color-hazel;
+  }
+}
+
+.site-header__actions {
+  display: none;
+
+  @include desktop {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: $space-6;
+    width: 31.25rem;
+  }
+}
+
+.search-link {
+  width: 2.5rem; // 40px
+  height: 2.5rem;
+}
+
+// Menu button (mobile only): the menu icon, or the close icon while the menu is open.
+.menu-toggle {
+  @include button-reset;
+  position: absolute;
+  top: 50%;
+  left: $space-3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem; // 32px
+  height: 2rem;
+  transform: translateY(-50%);
+
+  .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.menu-toggle__close,
+.menu-toggle[aria-expanded='true'] .menu-toggle__open {
+  display: none;
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__close {
+  display: block;
+}
+
+// ---------- Contact dropdown ----------
+
+.contact-dropdown {
+  position: absolute;
+  top: 100%;
+  left: $space-6;
+  z-index: 60;
+  width: 18.5rem; // 296px
+  overflow: hidden;
+  background: $color-ivory;
+  border: 1px solid $color-leather;
+  border-radius: $radius-4;
+}
+
+.contact-dropdown__body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-6 $space-6 $space-12;
+}
+
+.contact-dropdown__heading {
+  @include type-heading-sm;
+}
+
+.contact-dropdown__list {
+  @include list-reset;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem; // 10px
+}
+
+.contact-dropdown__row {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2;
+  padding-block: $space-2;
+}
+
+.contact-dropdown__icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+
+  // The drawn chat icon is 20.1 x 20.4 inside the 24px box.
+  &.icon-chat-dark {
+    width: 1.2578rem;
+    height: auto;
+    margin: 0.125rem;
+  }
+}
+
+.contact-dropdown__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.contact-dropdown__title {
+  @include type-ui-sm-medium;
+}
+
+.contact-dropdown__line {
+  @include type-ui-xs-regular;
+  min-height: 1.125rem; // 18px row in Figma
+}
+
+.contact-dropdown__more {
+  display: flex;
+  width: 100%;
+  padding: $space-6;
+  border-top: 1px solid $color-leather;
+}
+
+// ---------- Category row and mega menu (desktop) ----------
+
+.primary-nav {
+  display: none;
+
+  @include desktop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem; // 40px
+    padding-inline: $space-6;
+    border-bottom: 1px solid $color-leather;
+  }
+}
+
+.primary-nav__list {
+  @include list-reset;
+  display: flex;
+  align-items: center;
+  gap: $space-10;
+}
+
+.primary-nav__link {
+  @include button-reset;
+  display: flex;
+  padding-block: $space-1;
+  border-bottom: 1px solid transparent;
+  @include type-overline-xs-medium;
+  color: $color-leather;
+}
+
+// Open menu, or the section being viewed: hazel with an underline (Figma's active Nav Item).
+.primary-nav__item.is-current > .primary-nav__link,
+.has-mega:hover > .primary-nav__link,
+.has-mega.is-open > .primary-nav__link {
+  color: $color-hazel;
+  border-bottom-color: $color-hazel;
+}
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  background: $color-ivory;
+}
+
+// Opens on hover, and on click or keyboard through menu.js (.is-open).
+.has-mega:hover > .mega-menu,
+.has-mega.is-open > .mega-menu {
+  display: block;
+}
+
+.mega-menu__columns {
+  display: flex;
+}
+
+.mega-menu__column {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: $space-4;
+  min-width: 0;
+  padding: $space-6;
+
+  & + & {
+    border-left: 1px solid $color-leather;
+  }
+}
+
+.mega-menu__heading {
+  @include type-overline-xs-medium;
+}
+
+.mega-menu__links {
+  @include list-reset;
+}
+
+.mega-menu__link {
+  display: flex;
+  align-items: center;
+  height: 2.125rem; // 34px
+  padding-block: $space-2;
+  @include type-ui-sm-medium;
+}
+
+.mega-menu__all {
+  display: flex;
+  width: 100%;
+  padding: $space-6;
+  border-top: 1px solid $color-leather;
+  border-bottom: 1px solid $color-leather;
+}
+
+// ---------- Blog cards in the Education menu ----------
+
+.menu-blog__list {
+  @include list-reset;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.menu-blog__all {
+  padding-top: $space-2;
+}
+
+.menu-post {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.menu-post__image {
+  flex-shrink: 0;
+  width: 4rem; // 64px
+  height: 4rem;
+  object-fit: cover;
+  border-radius: $radius-4;
+  background: black-alpha(5);
+}
+
+.menu-post__caption {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: $space-1;
+  min-width: 0;
+}
+
+.menu-post__title {
+  @include type-ui-sm-medium;
+}
