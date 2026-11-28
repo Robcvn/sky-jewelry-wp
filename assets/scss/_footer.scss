@@ -1,0 +1,282 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+// Footer. Figma: desktop 3565:101511, mobile 3587:124729.
+
+.site-footer {
+  background: $color-blue;
+  color: $color-ivory;
+}
+
+.site-footer__inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+  padding-top: $space-11;
+  padding-bottom: $space-6;
+
+  @include desktop {
+    gap: $space-15;
+    padding-top: $space-15;
+    padding-bottom: $space-8;
+  }
+}
+
+// ---------- Newsletter ----------
+
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-6;
+  padding-bottom: $space-8;
+  border-bottom: 1px solid $color-gold;
+  text-align: center;
+
+  @include desktop {
+    padding-bottom: $space-15;
+  }
+}
+
+.newsletter__heading {
+  @include type-heading-caps-md;
+  color: $color-footer-heading;
+
+  @include desktop {
+    @include type-heading-caps-lg;
+  }
+
+  em {
+    font-style: italic;
+    letter-spacing: -0.04em;
+    text-transform: none;
+  }
+}
+
+.newsletter__form {
+  width: 100%;
+
+  @include desktop {
+    width: 38rem; // 608px
+  }
+}
+
+// Contact Form 7 markup: .wpcf7 > form > .newsletter-form__row
+.newsletter-form__row {
+  display: flex;
+  gap: $space-2;
+
+  @include desktop {
+    gap: $space-4;
+  }
+
+  .wpcf7-form-control-wrap {
+    flex: 1 0 0;
+    min-width: 0;
+  }
+}
+
+.newsletter-form__input {
+  display: block;
+  width: 100%;
+  height: 2.5rem; // 40px
+  padding: 0 $space-4; // 12px + 4px text inset
+  background: white-alpha(2);
+  border: 1px solid $color-gold;
+  border-radius: $radius-4;
+  @include type-ui-xs-regular;
+  color: $color-ivory;
+
+  &::placeholder {
+    color: white-alpha(50);
+  }
+
+  @include desktop {
+    height: 3.5rem; // 56px
+    padding-inline: $space-5; // 16px + 4px
+    @include type-ui-sm-regular;
+  }
+}
+
+.newsletter-form__button {
+  min-height: 2.5rem;
+  padding: $space-3 $space-6; // 16px + 8px text inset
+  background: white-alpha(2);
+  border: 1px solid $color-gold;
+  border-radius: $radius-4;
+  backdrop-filter: blur($space-1 * 0.625); // Figma blur-sm
+  @include type-overline-xs-medium;
+  color: $color-white;
+  cursor: pointer;
+
+  @include desktop {
+    min-height: 3.5rem;
+    padding: $space-5 $space-8; // 20px + 12px text inset
+    @include type-overline-sm-medium;
+  }
+}
+
+// Contact Form 7 messages and spinner, in the footer's colours.
+.newsletter .wpcf7-not-valid-tip,
+.newsletter .wpcf7-response-output {
+  @include type-body-xs-regular;
+  color: $color-gold;
+  text-align: left;
+}
+
+.newsletter .wpcf7 form .wpcf7-response-output {
+  margin: $space-3 0 0;
+  padding: $space-2 $space-3;
+  border-color: $color-gold;
+}
+
+.newsletter .wpcf7-spinner {
+  position: absolute;
+  margin: $space-4 0 0 $space-2;
+}
+
+// Mobile: ivory text with gold links. Desktop: gold text with ivory links.
+.newsletter__consent {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  width: 100%;
+  @include type-body-xs-regular;
+  color: $color-ivory;
+
+  a {
+    color: $color-gold;
+  }
+
+  @include desktop {
+    color: $color-gold;
+
+    a {
+      color: $color-ivory;
+    }
+  }
+}
+
+.newsletter__consent-text {
+  @include type-body-xs-medium;
+}
+
+// ---------- Description, contact, social and link columns ----------
+
+.site-footer__main {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+
+  @include desktop {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+.site-footer__about {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  @include desktop {
+    gap: $space-8;
+    width: 25rem; // 400px
+  }
+}
+
+.site-footer__description {
+  max-width: 21.4375rem; // 343px
+  @include type-body-xs-regular;
+
+  @include desktop {
+    @include type-body-sm-regular;
+  }
+}
+
+.site-footer__contact {
+  @include list-reset;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  @include type-body-xs-regular;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  .icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+.site-footer__social {
+  @include list-reset;
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+
+  .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+.site-footer__columns {
+  display: flex;
+  gap: $space-6;
+
+  @include desktop {
+    width: 38.125rem; // 610px
+  }
+}
+
+.site-footer__column {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: $space-4;
+  min-width: 0;
+
+  @include desktop {
+    gap: $space-8;
+  }
+}
+
+.site-footer__column-title {
+  @include type-overline-xs-medium;
+  color: $color-gold;
+}
+
+.site-footer__links {
+  @include list-reset;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  @include type-ui-xs-medium;
+}
+
+// ---------- Bottom line ----------
+
+.site-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding-top: $space-6;
+  border-top: 1px solid $color-gold;
+  @include type-body-xs-regular;
+
+  @include desktop {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: $space-8;
+  }
+}
