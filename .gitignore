@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Licensed heading font: the files are added by hand on each machine
+assets/fonts/*.woff2
+
+# Notes and tools that live outside the theme
+CLAUDE.md
+.claude/
+docs/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

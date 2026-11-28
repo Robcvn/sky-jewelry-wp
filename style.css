@@ -1,0 +1,16 @@
+/*
+Theme Name: Sky Jewelry
+Theme URI: https://github.com/Robcvn/sky-jewelry-wp
+Author: Rob Coven
+Author URI: https://github.com/Robcvn
+Description: A WordPress build of the Sky Jewelry demo's content pages, with sample content. Not a client site.
+Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 8.3
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sky-jewelry
+
+The theme's styles are written in assets/scss and compiled to assets/css/main.css.
+This file only holds the theme header that WordPress reads.
+*/
