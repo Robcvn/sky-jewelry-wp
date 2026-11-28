@@ -1,0 +1,55 @@
+@use 'variables' as *;
+
+// Styles inside apply from 1024px up: the desktop layout.
+@mixin desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+// Styles inside apply below 1024px only: the mobile layout.
+@mixin mobile-only {
+  @media (max-width: calc(#{$breakpoint-desktop} - 0.02px)) {
+    @content;
+  }
+}
+
+// The page container: full width up to 1920, with the fluid side margin.
+@mixin container {
+  width: 100%;
+  max-width: $grid-max-width;
+  margin-inline: auto;
+  padding-inline: $grid-margin;
+}
+
+// Hide visually but keep for screen readers.
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Reset a <button> so it looks like plain text.
+@mixin button-reset {
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+// Reset a list used for navigation.
+@mixin list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

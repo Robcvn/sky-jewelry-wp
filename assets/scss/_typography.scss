@@ -1,0 +1,1004 @@
+@use 'variables' as *;
+
+// Text styles from the Figma "Typography" page.
+// One mixin per Figma text style, e.g. heading/default/heading-xl -> @include type-heading-xl.
+// Sizes in rem, tracking in em. The h1-h4 styles scale fluidly between 390 and 1440 wide.
+
+// heading/default/heading-3xl
+@mixin type-heading-3xl {
+  font-family: $font-heading;
+  font-size: 4.5rem;
+  font-style: normal;
+  font-weight: 100;
+  line-height: 4.5rem;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/default/heading-2xl
+@mixin type-heading-2xl {
+  font-family: $font-heading;
+  font-size: 3.5rem;
+  font-style: normal;
+  font-weight: 100;
+  line-height: 3.5rem;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/default/heading-xl
+@mixin type-heading-xl {
+  font-family: $font-heading;
+  font-size: 3rem;
+  font-style: normal;
+  font-weight: 100;
+  line-height: 3rem;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/default/heading-lg
+@mixin type-heading-lg {
+  font-family: $font-heading;
+  font-size: 2.25rem;
+  font-style: normal;
+  font-weight: 200;
+  line-height: 2.5rem;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/default/heading-md
+@mixin type-heading-md {
+  font-family: $font-heading;
+  font-size: 1.75rem;
+  font-style: normal;
+  font-weight: 200;
+  line-height: 2rem;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/default/heading-sm
+@mixin type-heading-sm {
+  font-family: $font-heading;
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 200;
+  line-height: 1.625rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/default/heading-xs
+@mixin type-heading-xs {
+  font-family: $font-heading;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 250;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/default/heading-2xs
+@mixin type-heading-2xs {
+  font-family: $font-heading;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 250;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// heading/caps/heading-3xl
+@mixin type-heading-caps-3xl {
+  font-family: $font-heading;
+  font-size: 4.5rem;
+  font-style: normal;
+  font-weight: 100;
+  line-height: 4.5rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/caps/heading-2xl
+@mixin type-heading-caps-2xl {
+  font-family: $font-heading;
+  font-size: 3.5rem;
+  font-style: normal;
+  font-weight: 100;
+  line-height: 3.5rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  font-feature-settings: "calt" 0, "lnum" 1, "tnum" 1;
+}
+
+// heading/caps/heading-xl
+@mixin type-heading-caps-xl {
+  font-family: $font-heading;
+  font-size: 3rem;
+  font-style: normal;
+  font-weight: 100;
+  line-height: 3rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/caps/heading-lg
+@mixin type-heading-caps-lg {
+  font-family: $font-heading;
+  font-size: 2.25rem;
+  font-style: normal;
+  font-weight: 200;
+  line-height: 2.5rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/caps/heading-md
+@mixin type-heading-caps-md {
+  font-family: $font-heading;
+  font-size: 1.75rem;
+  font-style: normal;
+  font-weight: 200;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/caps/heading-sm
+@mixin type-heading-caps-sm {
+  font-family: $font-heading;
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1.625rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/caps/heading-xs
+@mixin type-heading-caps-xs {
+  font-family: $font-heading;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/caps/heading-2xs
+@mixin type-heading-caps-2xs {
+  font-family: $font-heading;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/italic/heading-3xl
+@mixin type-heading-italic-3xl {
+  font-family: $font-heading;
+  font-size: 4.5rem;
+  font-style: italic;
+  font-weight: 100;
+  line-height: 4.5rem;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/italic/heading-2xl
+@mixin type-heading-italic-2xl {
+  font-family: $font-heading;
+  font-size: 3.5rem;
+  font-style: italic;
+  font-weight: 100;
+  line-height: 3.5rem;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/italic/heading-xl
+@mixin type-heading-italic-xl {
+  font-family: $font-heading;
+  font-size: 3rem;
+  font-style: italic;
+  font-weight: 100;
+  line-height: 3rem;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/italic/heading-lg
+@mixin type-heading-italic-lg {
+  font-family: $font-heading;
+  font-size: 2.25rem;
+  font-style: italic;
+  font-weight: 200;
+  line-height: 2.5rem;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/italic/heading-md
+@mixin type-heading-italic-md {
+  font-family: $font-heading;
+  font-size: 1.75rem;
+  font-style: italic;
+  font-weight: 200;
+  line-height: 2rem;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/italic/heading-sm
+@mixin type-heading-italic-sm {
+  font-family: $font-heading;
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.625rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/italic/heading-xs
+@mixin type-heading-italic-xs {
+  font-family: $font-heading;
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.375rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// heading/italic/heading-2xs
+@mixin type-heading-italic-2xs {
+  font-family: $font-heading;
+  font-size: 0.875rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// misc/price-lg
+@mixin type-price-lg {
+  font-family: $font-heading;
+  font-size: 3.5rem;
+  font-style: normal;
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// misc/price-md
+@mixin type-price-md {
+  font-family: $font-heading;
+  font-size: 2.25rem;
+  font-style: normal;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// misc/price-sm
+@mixin type-price-sm {
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// ui/ui-xl/ui-xl-regular
+@mixin type-ui-xl-regular {
+  font-family: $font-body;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.75rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-xl/ui-xl-medium
+@mixin type-ui-xl-medium {
+  font-family: $font-body;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.75rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-lg/ui-lg-regular
+@mixin type-ui-lg-regular {
+  font-family: $font-body;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-lg/ui-lg-medium
+@mixin type-ui-lg-medium {
+  font-family: $font-body;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-md/ui-md-regular
+@mixin type-ui-md-regular {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.25rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-md/ui-md-medium
+@mixin type-ui-md-medium {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-sm/ui-sm-regular
+@mixin type-ui-sm-regular {
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.125rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-sm/ui-sm-medium
+@mixin type-ui-sm-medium {
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.125rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-sm/ui-sm-link
+@mixin type-ui-sm-link {
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.125rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+  text-decoration-line: underline;
+}
+
+// ui/ui-xs/regular
+@mixin type-ui-xs-regular {
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-xs/medium
+@mixin type-ui-xs-medium {
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-xs/link
+@mixin type-ui-xs-link {
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+  text-decoration-line: underline;
+}
+
+// ui/ui-2xs/ui-2xs-regular
+@mixin type-ui-2xs-regular {
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-2xs/ui-2xs-medium
+@mixin type-ui-2xs-medium {
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-3xs/ui-3xs-regular
+@mixin type-ui-3xs-regular {
+  font-family: $font-body;
+  font-size: 0.5rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// ui/ui-3xs/ui-3xs-medium
+@mixin type-ui-3xs-medium {
+  font-family: $font-body;
+  font-size: 0.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-2xl/body-2xl-regular
+@mixin type-body-2xl-regular {
+  font-family: $font-body;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-2xl/body-2xl-medium
+@mixin type-body-2xl-medium {
+  font-family: $font-body;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-xl/body-xl-regular
+@mixin type-body-xl-regular {
+  font-family: $font-body;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-xl/body-xl-medium
+@mixin type-body-xl-medium {
+  font-family: $font-body;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-lg/body-lg-regular
+@mixin type-body-lg-regular {
+  font-family: $font-body;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-lg/body-lg-medium
+@mixin type-body-lg-medium {
+  font-family: $font-body;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-md/body-md-regular
+@mixin type-body-md-regular {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-md/body-md-medium
+@mixin type-body-md-medium {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-sm/body-sm-regular
+@mixin type-body-sm-regular {
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-sm/body-sm-medium
+@mixin type-body-sm-medium {
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-xs/body-xs-regular
+@mixin type-body-xs-regular {
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-xs/body-xs-medium
+@mixin type-body-xs-medium {
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-2xs/body-2xs-regular
+@mixin type-body-2xs-regular {
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// body/body-2xs/body-2xs-medium
+@mixin type-body-2xs-medium {
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-2xl/p-2xl-regular
+@mixin type-p-2xl-regular {
+  font-family: $font-body;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-2xl/p-2xl-medium
+@mixin type-p-2xl-medium {
+  font-family: $font-body;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-xl/p-xl-regular
+@mixin type-p-xl-regular {
+  font-family: $font-body;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-xl/p-xl-medium
+@mixin type-p-xl-medium {
+  font-family: $font-body;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-lg/p-lg-regular
+@mixin type-p-lg-regular {
+  font-family: $font-body;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-lg/p-lg-medium
+@mixin type-p-lg-medium {
+  font-family: $font-body;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-md/p-md-regular
+@mixin type-p-md-regular {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-md/p-md-medium
+@mixin type-p-md-medium {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-sm/p-sm-regular
+@mixin type-p-sm-regular {
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-sm/p-sm-medium
+@mixin type-p-sm-medium {
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-xs/p-xs-regular
+@mixin type-p-xs-regular {
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-xs/p-xs-medium
+@mixin type-p-xs-medium {
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-2xs/p-2xs-regular
+@mixin type-p-2xs-regular {
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// p/p-2xs/p-2xs-medium
+@mixin type-p-2xs-medium {
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// overline/overline-md/regular
+@mixin type-overline-md-regular {
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// overline/overline-md/medium
+@mixin type-overline-md-medium {
+  font-family: $font-body;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// overline/overline-sm/regular
+@mixin type-overline-sm-regular {
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// overline/overline-sm/medium
+@mixin type-overline-sm-medium {
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// overline/overline-xs/regular
+@mixin type-overline-xs-regular {
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// overline/overline-xs/medium
+@mixin type-overline-xs-medium {
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// overline/overline-xs/link
+@mixin type-overline-xs-link {
+  font-family: $font-body;
+  font-size: 0.625rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+  text-decoration-line: underline;
+}
+
+// overline/overline-2xs/medium
+@mixin type-overline-2xs-medium {
+  font-family: $font-body;
+  font-size: 0.5rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-feature-settings: normal;
+}
+
+// H1: desktop heading/default/heading-3xl, mobile heading/default/heading-xl
+@mixin type-h1 {
+  font-family: $font-heading;
+  font-size: clamp(3rem, 2.4429rem + 2.2857vw, 4.5rem);
+  font-style: normal;
+  font-weight: 100;
+  line-height: clamp(3rem, 2.4429rem + 2.2857vw, 4.5rem);
+  letter-spacing: -0.04em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
+
+// Body: desktop body/body-md/body-md-regular, mobile body/body-sm/body-sm-regular
+@mixin type-body {
+  font-family: $font-body;
+  font-size: clamp(0.875rem, 0.8286rem + 0.1905vw, 1rem);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// Paragraph: desktop p/p-md/p-md-regular, mobile p/p-sm/p-sm-regular
+@mixin type-paragraph {
+  font-family: $font-body;
+  font-size: clamp(0.875rem, 0.8286rem + 0.1905vw, 1rem);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-feature-settings: normal;
+}
+
+// Legal H2: desktop heading/default/heading-lg, mobile heading/default/heading-md
+@mixin type-legal-h2 {
+  font-family: $font-heading;
+  font-size: clamp(1.75rem, 1.5643rem + 0.7619vw, 2.25rem);
+  font-style: normal;
+  font-weight: 200;
+  line-height: clamp(2rem, 1.8143rem + 0.7619vw, 2.5rem);
+  letter-spacing: -0.03em;
+  text-transform: none;
+  font-feature-settings: "calt" 0;
+}
