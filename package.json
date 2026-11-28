@@ -1,0 +1,16 @@
+{
+  "name": "sky-jewelry-wp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WordPress theme for the Sky Jewelry demo's content pages. Grunt compiles assets/scss to assets/css.",
+  "scripts": {
+    "build": "grunt",
+    "watch": "grunt watch"
+  },
+  "devDependencies": {
+    "grunt": "^1.6.1",
+    "grunt-contrib-watch": "^1.1.0",
+    "grunt-sass": "^4.0.1",
+    "sass": "^1.83.0"
+  }
+}
