@@ -1,7 +1,8 @@
 <?php
 /**
  * A page. Pages built from sections (such as Our Story) print their sections;
- * pages without sections (such as the legal pages) print their title and content.
+ * pages without sections (the legal pages) print their title and content in
+ * the blog article style.
  *
  * @package Sky_Jewelry
  */
@@ -16,9 +17,21 @@ get_header();
 		<?php if ( function_exists( 'have_rows' ) && have_rows( 'sections' ) ) : ?>
 			<?php get_template_part( 'template-parts/sections' ); ?>
 		<?php else : ?>
-			<article <?php post_class( 'container page-plain' ); ?>>
-				<h1><?php the_title(); ?></h1>
-				<?php the_content(); ?>
+			<article <?php post_class( 'post-article' ); ?>>
+				<header class="post-article__header">
+					<h1 class="post-article__title"><?php the_title(); ?></h1>
+					<p class="meta">
+						<span class="meta__item">
+							<?php
+							/* translators: %s: date the page was last changed */
+							printf( esc_html__( 'Last updated %s', 'sky-jewelry' ), esc_html( get_the_modified_date( 'M j, Y' ) ) );
+							?>
+						</span>
+					</p>
+				</header>
+				<div class="entry-content post-article__body">
+					<?php the_content(); ?>
+				</div>
 			</article>
 		<?php endif; ?>
 

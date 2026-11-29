@@ -16,9 +16,11 @@ $categories = $is_entry ? array() : get_the_category();
 ?>
 
 <article <?php post_class( 'post-card' ); ?>>
-	<a class="post-card__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-		<?php the_post_thumbnail( 'medium_large', array( 'class' => 'post-card__image', 'alt' => '' ) ); ?>
-	</a>
+	<?php if ( has_post_thumbnail() ) : ?>
+		<a class="post-card__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+			<?php the_post_thumbnail( 'medium_large', array( 'class' => 'post-card__image', 'alt' => '' ) ); ?>
+		</a>
+	<?php endif; ?>
 
 	<div class="post-card__caption">
 		<div class="post-card__head">

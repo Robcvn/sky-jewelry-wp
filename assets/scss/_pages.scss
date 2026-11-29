@@ -1,0 +1,55 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+// Pages with no Figma frame: search results and 404. They reuse the blog's
+// heading and grid, and the form field and button styles from the Support form.
+
+.search-form {
+  display: flex;
+  gap: $space-2;
+  width: 100%;
+  max-width: 37.5rem; // 600px
+  margin: $space-2 auto 0;
+}
+
+.search-form__input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.search-form__button {
+  flex-shrink: 0;
+  min-height: 3.5rem; // As tall as the field.
+}
+
+.not-found {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-6;
+  padding-block: $space-15;
+  text-align: center;
+
+  @include desktop {
+    padding-block: $space-19; // 160px
+  }
+}
+
+.not-found__eyebrow {
+  @include type-overline-sm-medium;
+}
+
+.not-found__heading {
+  @include type-heading-caps-lg;
+
+  @include desktop {
+    @include type-heading-caps-2xl;
+  }
+}
+
+.not-found__text {
+  max-width: 34rem;
+  @include type-body-md-regular;
+}
