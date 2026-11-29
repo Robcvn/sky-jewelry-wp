@@ -1,0 +1,125 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+// Pieces shared by several sections: section headers, the mobile button under
+// a section, card rows that scroll sideways on mobile, and star ratings.
+
+// ---------- Section header: heading (and intro) with a button on the right ----------
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.section-header__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: $space-2;
+  min-width: 0;
+}
+
+.section-header__eyebrow {
+  @include type-overline-sm-medium;
+}
+
+.section-header__heading {
+  @include type-heading-caps-lg;
+  @include heading-em;
+
+  @include desktop {
+    @include type-heading-caps-xl;
+  }
+}
+
+.section-header__intro {
+  @include type-body-sm-regular;
+
+  @include desktop {
+    @include type-body-md-regular;
+  }
+}
+
+// With a gold rule underneath (Education Center). Centred on mobile.
+.section-header--ruled {
+  padding-bottom: $space-6;
+  border-bottom: 1px solid $color-gold;
+  text-align: center;
+
+  .section-header__text {
+    gap: $space-3;
+  }
+
+  @include desktop {
+    padding-bottom: $space-10;
+    text-align: left;
+
+    .section-header__text {
+      gap: $space-4;
+    }
+  }
+}
+
+// The header button shows on desktop; on mobile the same link sits under the section.
+.section-header__button {
+  flex-shrink: 0;
+
+  @include mobile-only {
+    display: none;
+  }
+}
+
+.section-footer-button {
+  align-self: center;
+  margin-top: $space-2;
+
+  @include desktop {
+    display: none;
+  }
+}
+
+// ---------- Card row: three across on desktop, a sideways scroll on mobile ----------
+
+.card-row {
+  @include list-reset;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-6;
+
+  @include mobile-only {
+    display: flex;
+    gap: $space-4;
+    // Run to the screen edges, so the next card peeks in from the right.
+    margin-inline: calc(-1 * #{$grid-margin});
+    padding: 0 $grid-margin $space-6;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: $grid-margin;
+    scrollbar-width: thin;
+    scrollbar-color: $color-leather black-alpha(10);
+
+    > * {
+      flex: 0 0 18rem; // 288px
+      scroll-snap-align: start;
+    }
+  }
+}
+
+// ---------- Stars ----------
+
+.stars {
+  display: flex;
+  gap: $space-1;
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .is-empty {
+    opacity: 0.3;
+  }
+}

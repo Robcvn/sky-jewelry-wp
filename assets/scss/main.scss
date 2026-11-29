@@ -5,6 +5,8 @@
 @use 'fonts';
 @use 'base';
 @use 'buttons';
+@use 'components';
+@use 'cards';
 @use 'header';
 @use 'mobile-menu';
 @use 'footer';
@@ -14,3 +16,5 @@
 @use 'sections/hero-module';
 @use 'sections/media-text';
 @use 'sections/statement';
+@use 'sections/education-feature';
+@use 'sections/latest-posts';

@@ -1,0 +1,48 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../typography' as *;
+
+// Education feature. Figma: Home Education Center (desktop 3565:101430, mobile 3587:124642).
+
+.education-feature {
+  padding-block: $space-11;
+
+  @include desktop {
+    padding-block: $space-15;
+  }
+}
+
+.education-feature__inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+
+  @include desktop {
+    gap: $space-11;
+  }
+}
+
+.education-feature__grid {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+
+  // At 1440 wide: a 718px large card and a 506px list.
+  @include desktop {
+    display: grid;
+    grid-template-columns: minmax(0, 718fr) minmax(0, 506fr);
+    align-items: start;
+    gap: $space-6;
+  }
+}
+
+.education-feature__list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include desktop {
+    gap: $space-6;
+  }
+}

@@ -1,0 +1,24 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../typography' as *;
+
+// Latest posts. Figma: Home "Latest From the Blog" (desktop 3565:101463, mobile 3587:124680).
+
+.latest-posts {
+  padding-block: $space-11;
+
+  @include desktop {
+    padding-block: $space-15;
+  }
+}
+
+.latest-posts__inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  @include desktop {
+    gap: $space-11;
+  }
+}
