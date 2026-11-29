@@ -90,6 +90,9 @@
   gap: $space-6;
 
   @include mobile-only {
+    // Positioned, so hidden screen-reader labels inside the cards stay inside
+    // the scrolling row instead of widening the page.
+    position: relative;
     display: flex;
     gap: $space-4;
     // Run to the screen edges, so the next card peeks in from the right.
