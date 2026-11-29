@@ -36,33 +36,42 @@ function sky_icon( $name, $class = '' ) {
  */
 function sky_svg_allowed_tags() {
 	$shape = array(
-		'd'               => true,
-		'fill'            => true,
-		'fill-rule'       => true,
-		'clip-rule'       => true,
-		'stroke'          => true,
-		'stroke-width'    => true,
-		'stroke-linecap'  => true,
-		'stroke-linejoin' => true,
-		'cx'              => true,
-		'cy'              => true,
-		'r'               => true,
-		'rx'              => true,
-		'ry'              => true,
-		'x'               => true,
-		'y'               => true,
-		'x1'              => true,
-		'y1'              => true,
-		'x2'              => true,
-		'y2'              => true,
-		'width'           => true,
-		'height'          => true,
-		'points'          => true,
-		'transform'       => true,
-		'opacity'         => true,
+		'd'                 => true,
+		'fill'              => true,
+		'fill-rule'         => true,
+		'clip-rule'         => true,
+		'stroke'            => true,
+		'stroke-width'      => true,
+		'stroke-linecap'    => true,
+		'stroke-linejoin'   => true,
+		'cx'                => true,
+		'cy'                => true,
+		'r'                 => true,
+		'rx'                => true,
+		'ry'                => true,
+		'x'                 => true,
+		'y'                 => true,
+		'x1'                => true,
+		'y1'                => true,
+		'x2'                => true,
+		'y2'                => true,
+		'width'             => true,
+		'height'            => true,
+		'points'            => true,
+		'transform'         => true,
+		'opacity'           => true,
+		'stroke-opacity'    => true,
+		'stroke-miterlimit' => true,
+		'id'                => true,
+		'mask'              => true,
+		'clip-path'         => true,
 	);
 
 	return array(
+		// Some icons draw an inside stroke with a <mask>, or clip to their box.
+		'defs'     => array(),
+		'mask'     => array( 'id' => true, 'fill' => true ),
+		'clippath' => array( 'id' => true ),
 		'svg'      => array(
 			'class'       => true,
 			'aria-hidden' => true,
@@ -113,4 +122,64 @@ function sky_option( $name, $fallback = '' ) {
  */
 function sky_heading_html( $text ) {
 	return wp_kses( $text, array( 'em' => array() ) );
+}
+
+/**
+ * Print a link from an SCF Link field (an array with url, title and target).
+ *
+ * @param array|null $link  Link field value.
+ * @param string     $class CSS classes for the <a>.
+ */
+function sky_link( $link, $class = 'button' ) {
+	if ( empty( $link['url'] ) ) {
+		return;
+	}
+
+	$target = ! empty( $link['target'] ) ? $link['target'] : '_self';
+	printf(
+		'<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
+		esc_attr( $class ),
+		esc_url( $link['url'] ),
+		'_blank' === $target ? ' target="_blank" rel="noopener"' : '',
+		esc_html( $link['title'] )
+	);
+}
+
+/**
+ * Reading time for a post, worked out from its word count at 200 words a minute.
+ *
+ * @param int|WP_Post|null $post Post, or the current post.
+ * @return string e.g. "5 Min Read".
+ */
+function sky_read_time( $post = null ) {
+	$words   = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $post ) ) );
+	$minutes = max( 1, (int) round( $words / 200 ) );
+
+	/* translators: %d: minutes */
+	return sprintf( _n( '%d Min Read', '%d Min Read', $minutes, 'sky-jewelry' ), $minutes );
+}
+
+/**
+ * The top-level topic of an education entry (Diamonds, Engagement Rings, ...).
+ *
+ * An entry has a topic and a subtopic. This returns the topic: the term
+ * with no parent, or the parent of the first subtopic.
+ *
+ * @param int|WP_Post|null $post Education entry, or the current post.
+ * @return WP_Term|null
+ */
+function sky_education_topic( $post = null ) {
+	$terms = get_the_terms( $post, 'sky_education_topic' );
+	if ( ! $terms || is_wp_error( $terms ) ) {
+		return null;
+	}
+
+	foreach ( $terms as $term ) {
+		if ( 0 === $term->parent ) {
+			return $term;
+		}
+	}
+
+	$parent = get_term( $terms[0]->parent, 'sky_education_topic' );
+	return $parent instanceof WP_Term ? $parent : null;
 }
