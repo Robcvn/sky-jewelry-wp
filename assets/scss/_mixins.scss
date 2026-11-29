@@ -53,3 +53,13 @@
   padding: 0;
   list-style: none;
 }
+
+// The one italic word in a heading, such as "the" in "the Sky Guarantee":
+// lowercase italic, a little tighter, as drawn in Figma.
+@mixin heading-em {
+  em {
+    font-style: italic;
+    letter-spacing: -0.04em;
+    text-transform: none;
+  }
+}

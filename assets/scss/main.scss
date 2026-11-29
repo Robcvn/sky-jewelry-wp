@@ -4,6 +4,11 @@
 
 @use 'fonts';
 @use 'base';
+@use 'buttons';
 @use 'header';
 @use 'mobile-menu';
 @use 'footer';
+
+// Page sections, one file per Flexible Content layout.
+@use 'sections/hero';
+@use 'sections/hero-module';

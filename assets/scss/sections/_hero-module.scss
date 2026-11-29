@@ -1,0 +1,92 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../typography' as *;
+
+// Hero module: a wide photo with a caption box rising from its bottom edge.
+// Figma: desktop 3565:101390 / 3565:101485, mobile 3587:124601 / 3587:124703.
+
+.hero-module {
+  padding-block: $space-11; // 48px
+
+  @include desktop {
+    padding-block: $space-15; // 80px
+  }
+}
+
+.hero-module__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 40rem; // 640px
+  padding-inline: $space-5;
+  overflow: hidden;
+
+  @include desktop {
+    height: 45.25rem; // 724px
+  }
+}
+
+.hero-module__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-module__caption {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: $space-8 $space-5 0;
+  background: $color-skin;
+  border-radius: $radius-8 $radius-8 0 0;
+  color: $color-leather;
+  text-align: center;
+
+  @include desktop {
+    width: 38.375rem; // 614px
+    padding: $space-13 $space-13 0;
+  }
+}
+
+.hero-module__eyebrow {
+  margin-bottom: $space-3;
+  @include type-overline-xs-medium;
+
+  @include desktop {
+    margin-bottom: $space-8;
+  }
+}
+
+.hero-module__heading {
+  @include type-heading-caps-lg;
+  @include heading-em;
+
+  @include desktop {
+    @include type-heading-caps-xl;
+  }
+}
+
+.hero-module__text {
+  max-width: 28.75rem; // 460px
+  margin-top: $space-5;
+  @include type-body-xs-regular;
+
+  @include desktop {
+    margin-top: $space-8;
+    @include type-body-sm-regular;
+  }
+}
+
+.hero-module__caption .button {
+  margin-top: $space-5;
+
+  @include desktop {
+    margin-top: $space-8;
+  }
+}
