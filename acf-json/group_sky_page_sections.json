@@ -179,6 +179,421 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_category_strip": {
+                    "key": "layout_category_strip",
+                    "name": "category_strip",
+                    "label": "Category strip",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_category_strip_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Read by screen readers only; the design shows no heading here.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_category_strip",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_category_strip_tiles",
+                            "label": "Tiles",
+                            "name": "tiles",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 1,
+                            "max": 5,
+                            "collapsed": "",
+                            "button_label": "Add tile",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ps_category_strip_tiles_image",
+                                    "label": "Image",
+                                    "name": "image",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "id",
+                                    "library": "all",
+                                    "preview_size": "medium",
+                                    "min_width": "",
+                                    "min_height": "",
+                                    "min_size": "",
+                                    "max_width": "",
+                                    "max_height": "",
+                                    "max_size": "",
+                                    "mime_types": "",
+                                    "parent": "field_ps_category_strip_tiles"
+                                },
+                                {
+                                    "key": "field_ps_category_strip_tiles_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "The link text is the label on the tile.",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "60",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent": "field_ps_category_strip_tiles"
+                                }
+                            ],
+                            "parent_layout": "layout_category_strip",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_design_your_own": {
+                    "key": "layout_design_your_own",
+                    "name": "design_your_own",
+                    "label": "Design Your Own",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_design_your_own_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Wrap one word in <em></em> to set it in italics, e.g. <em>the</em> Sky Guarantee. Shown on mobile; read by screen readers only on desktop.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_design_your_own",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_design_your_own_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "Shown on mobile only.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "new_lines": "",
+                            "parent_layout": "layout_design_your_own",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_design_your_own_diamond_image",
+                            "label": "Stone image",
+                            "name": "diamond_image",
+                            "type": "image",
+                            "instructions": "Transparent PNG or WebP, shown above the setting.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "preview_size": "medium",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "parent_layout": "layout_design_your_own",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_design_your_own_setting_image",
+                            "label": "Setting image",
+                            "name": "setting_image",
+                            "type": "image",
+                            "instructions": "Transparent PNG or WebP; its lower part fades into the page.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "preview_size": "medium",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "parent_layout": "layout_design_your_own",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_design_your_own_cards",
+                            "label": "Cards",
+                            "name": "cards",
+                            "type": "repeater",
+                            "instructions": "Two cards: the first sits left of the photo, the second right.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 2,
+                            "max": 2,
+                            "collapsed": "",
+                            "button_label": "Add card",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ps_design_your_own_cards_icon",
+                                    "label": "Icon",
+                                    "name": "icon",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "20",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "dyo-setting": "Ring setting",
+                                        "dyo-stone": "Stone"
+                                    },
+                                    "default_value": false,
+                                    "return_format": "value",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "ui": 0,
+                                    "ajax": 0,
+                                    "placeholder": "",
+                                    "parent": "field_ps_design_your_own_cards"
+                                },
+                                {
+                                    "key": "field_ps_design_your_own_cards_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "parent": "field_ps_design_your_own_cards"
+                                },
+                                {
+                                    "key": "field_ps_design_your_own_cards_link",
+                                    "label": "Button",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent": "field_ps_design_your_own_cards"
+                                },
+                                {
+                                    "key": "field_ps_design_your_own_cards_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "rows": 2,
+                                    "new_lines": "",
+                                    "parent": "field_ps_design_your_own_cards"
+                                }
+                            ],
+                            "parent_layout": "layout_design_your_own",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_feature_grid": {
+                    "key": "layout_feature_grid",
+                    "name": "feature_grid",
+                    "label": "Feature grid",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_feature_grid_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Read by screen readers only; the design shows no heading here.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_feature_grid",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_feature_grid_cards",
+                            "label": "Cards",
+                            "name": "cards",
+                            "type": "repeater",
+                            "instructions": "The first card is wide.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 1,
+                            "max": 5,
+                            "collapsed": "",
+                            "button_label": "Add card",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ps_feature_grid_cards_image",
+                                    "label": "Image",
+                                    "name": "image",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "id",
+                                    "library": "all",
+                                    "preview_size": "medium",
+                                    "min_width": "",
+                                    "min_height": "",
+                                    "min_size": "",
+                                    "max_width": "",
+                                    "max_height": "",
+                                    "max_size": "",
+                                    "mime_types": "",
+                                    "parent": "field_ps_feature_grid_cards"
+                                },
+                                {
+                                    "key": "field_ps_feature_grid_cards_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "parent": "field_ps_feature_grid_cards"
+                                },
+                                {
+                                    "key": "field_ps_feature_grid_cards_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "The link text is the line under the title, e.g. Learn more.",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent": "field_ps_feature_grid_cards"
+                                }
+                            ],
+                            "parent_layout": "layout_feature_grid",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_hero_module": {
                     "key": "layout_hero_module",
                     "name": "hero_module",
@@ -1106,5 +1521,5 @@
     "active": true,
     "description": "The sections that build Home, Our Story and other default-template pages.",
     "show_in_rest": 0,
-    "modified": 1795914079
+    "modified": 1795922136
 }

@@ -135,14 +135,25 @@ function sky_link( $link, $class = 'button' ) {
 		return;
 	}
 
-	$target = ! empty( $link['target'] ) ? $link['target'] : '_self';
+	$new_tab = ! empty( $link['target'] ) && '_blank' === $link['target'];
 	printf(
-		'<a class="%1$s" href="%2$s"%3$s>%4$s</a>',
+		'<a class="%1$s" href="%2$s"%3$s>%4$s%5$s</a>',
 		esc_attr( $class ),
 		esc_url( $link['url'] ),
-		'_blank' === $target ? ' target="_blank" rel="noopener"' : '',
-		esc_html( $link['title'] )
+		$new_tab ? ' target="_blank" rel="noopener"' : '',
+		esc_html( $link['title'] ),
+		$new_tab ? sky_new_tab_note() : ''
 	);
+}
+
+/**
+ * Screen-reader text for a link that opens in a new tab, so the change of
+ * window doesn't come as a surprise.
+ *
+ * @return string HTML.
+ */
+function sky_new_tab_note() {
+	return '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'sky-jewelry' ) . '</span>';
 }
 
 /**
