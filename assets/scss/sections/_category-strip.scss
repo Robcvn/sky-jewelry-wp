@@ -1,0 +1,79 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../typography' as *;
+
+// Category strip: square photo tiles edge to edge, five across on desktop,
+// a sideways scroll of 260px tiles on mobile.
+// Figma: Home 3565:101371 (desktop), 3587:124586 (mobile).
+
+.category-strip {
+  @include mobile-only {
+    padding-bottom: $space-10; // 40px under the scrollbar
+  }
+}
+
+.category-strip__list {
+  @include list-reset;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  // The lines are drawn on the tiles, inside their square, as in Figma
+  // (288px tiles in a 288px strip).
+  > li {
+    aspect-ratio: 1;
+    border-block: 1px solid $color-leather;
+  }
+
+  > li + li {
+    border-left: 1px solid $color-leather;
+  }
+
+  @include mobile-only {
+    position: relative; // keeps hidden screen-reader text inside the scroll area
+    display: flex;
+    padding-bottom: $space-6; // 24px between the tiles and the scrollbar
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: $color-leather black-alpha(10);
+
+    > li {
+      flex: 0 0 16.25rem; // 260px
+      scroll-snap-align: start;
+    }
+  }
+}
+
+.category-tile {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: $color-ivory;
+}
+
+.category-tile__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.category-tile:hover .category-tile__image {
+  transform: scale(1.03);
+}
+
+// The label sits 20px above the bottom edge on a faint frosted pill.
+.category-tile__label {
+  position: absolute;
+  bottom: $space-5;
+  left: 50%;
+  padding: $space-1;
+  background: white-alpha(5);
+  border-radius: 999px;
+  backdrop-filter: blur(15px);
+  @include type-overline-xs-medium;
+  color: $color-leather;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
