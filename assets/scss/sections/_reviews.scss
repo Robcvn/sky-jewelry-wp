@@ -1,0 +1,129 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../typography' as *;
+
+// Reviews on a leather band. Figma: Home "What our Clients are Saying"
+// (desktop 3565:101443, mobile 3587:124658).
+
+.reviews {
+  padding-block: $space-11;
+  background: $color-leather;
+  color: $color-pure-white;
+
+  @include desktop {
+    padding-block: $space-15;
+  }
+}
+
+.reviews__inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+
+  @include desktop {
+    gap: $space-11;
+  }
+}
+
+.reviews__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+  text-align: center;
+
+  @include desktop {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.reviews__heading {
+  @include type-heading-caps-lg;
+  @include heading-em;
+
+  @include desktop {
+    @include type-heading-caps-xl;
+  }
+}
+
+.reviews__summary {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: $space-4;
+  text-align: left;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+}
+
+.reviews__rating {
+  @include type-body-2xl-medium;
+}
+
+.reviews__count {
+  @include type-body-xs-medium;
+  color: $color-skin;
+}
+
+// On the leather band the sideways scrollbar is gold on a faint white track.
+.reviews__list {
+  @include mobile-only {
+    scrollbar-color: $color-gold white-alpha(20);
+  }
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  padding: $space-5;
+  background: $color-skin;
+  border-radius: $radius-4;
+  color: $color-leather;
+
+  @include desktop {
+    gap: $space-6;
+    padding: $space-6;
+  }
+}
+
+.review-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-6;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+}
+
+.review-card__name {
+  @include type-heading-sm;
+}
+
+.review-card__date {
+  @include type-overline-xs-medium;
+  color: black-alpha(50);
+  white-space: nowrap;
+}
+
+.review-card__text {
+  padding-top: $space-5;
+  border-top: 1px solid black-alpha(20);
+  @include type-p-xs-regular;
+
+  @include desktop {
+    padding-top: $space-6;
+    @include type-p-sm-regular;
+  }
+}

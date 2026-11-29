@@ -33,6 +33,15 @@ function sky_enqueue_assets() {
 		sky_asset_version( 'assets/js/menu.js' ),
 		array( 'strategy' => 'defer', 'in_footer' => true )
 	);
+
+	// Registered only: template-parts/accordion.php enqueues it on pages that have an accordion.
+	wp_register_script(
+		'sky-accordion',
+		get_template_directory_uri() . '/assets/js/accordion.js',
+		array(),
+		sky_asset_version( 'assets/js/accordion.js' ),
+		array( 'strategy' => 'defer', 'in_footer' => true )
+	);
 }
 add_action( 'wp_enqueue_scripts', 'sky_enqueue_assets' );
 

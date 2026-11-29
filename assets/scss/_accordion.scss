@@ -1,0 +1,75 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+// Accordion (template-parts/accordion.php). Figma: Accordion Item, desktop and mobile.
+
+.accordion__item {
+  margin-bottom: -1px; // Neighbouring items share one gold line.
+  border-block: 1px solid $color-gold;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.accordion__button {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+  width: 100%;
+  padding-block: $space-5;
+  color: $color-leather;
+
+  .icon {
+    flex-shrink: 0;
+    width: 1.5rem; // 24px
+    height: 1.5rem;
+    transition: transform 0.2s ease;
+  }
+
+  &[aria-expanded='true'] .icon {
+    transform: rotate(180deg);
+  }
+
+  @include desktop {
+    gap: $space-8;
+    padding-block: $space-8;
+
+    .icon {
+      margin: $space-1; // a 24px chevron in a 32px box
+    }
+  }
+}
+
+.accordion__question {
+  flex: 1 1 auto;
+  @include type-heading-sm;
+
+  @include desktop {
+    @include type-heading-md;
+  }
+}
+
+.accordion__panel {
+  padding-bottom: $space-5;
+  @include type-p-xs-regular;
+
+  p + p {
+    margin-top: $space-3;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  @include desktop {
+    padding-bottom: $space-8;
+    @include type-p-sm-regular;
+
+    p + p {
+      margin-top: 0.875rem; // 14px
+    }
+  }
+}
