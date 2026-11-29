@@ -1,0 +1,165 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../typography' as *;
+
+// Design Your Own. Desktop: Setting card, the ring photo, Stone card, in one
+// row. Mobile: the photo, the heading and text, then the two buttons.
+// Figma: Home 3565:101377 (desktop), 3587:124594 (mobile).
+
+.dyo {
+  padding-block: $space-11;
+  background: $color-skin;
+
+  @include desktop {
+    padding-block: 5.125rem; // 82px: centres the 428px row in Figma's 592px frame
+  }
+}
+
+.dyo__inner {
+  @include container;
+  display: grid;
+  grid-template-areas:
+    'media'
+    'intro'
+    'card1'
+    'card2';
+  justify-items: center;
+  row-gap: $space-6;
+
+  // Cards in the order they're entered: the first left of the photo, the second right.
+  > .dyo-card:nth-of-type(1) {
+    grid-area: card1;
+  }
+
+  > .dyo-card:nth-of-type(2) {
+    grid-area: card2;
+  }
+
+  @include mobile-only {
+    // Figma's 350px column, kept on tablets so the buttons don't stretch.
+    > .dyo__intro,
+    > .dyo-card {
+      max-width: 21.875rem;
+    }
+
+    > .dyo-card:nth-of-type(2) {
+      margin-top: -$space-2; // 16px between the two buttons
+    }
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: 'card1 media card2';
+    align-items: center;
+    column-gap: $space-6;
+  }
+}
+
+// Mobile only: heading and text. On desktop the heading is kept for screen readers.
+.dyo__intro {
+  grid-area: intro;
+  position: relative;
+  z-index: 1; // above the faded bottom of the photo, which reaches into this row on mobile
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  text-align: center;
+
+  @include desktop {
+    @include visually-hidden;
+  }
+}
+
+.dyo__heading {
+  @include type-heading-caps-lg;
+  @include heading-em;
+}
+
+.dyo__text {
+  @include type-body-md-regular;
+}
+
+// The setting, with the stone floating above it; the setting's lower part fades into the page.
+.dyo__media {
+  grid-area: media;
+  position: relative;
+  width: 11.625rem; // 186px
+  aspect-ratio: 400 / 428;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 20.1%;
+    right: 3.5%;
+    left: 3%;
+    height: 98.4%;
+    background: linear-gradient(to bottom, rgba($color-skin, 0) 40%, $color-skin 80%);
+    pointer-events: none;
+  }
+
+  @include desktop {
+    width: 100%;
+    max-width: 25rem; // 400px
+  }
+}
+
+.dyo__setting {
+  position: absolute;
+  top: 20.1%;
+  left: 3%;
+  width: 93%;
+  height: 98.4%;
+  object-fit: fill; // Figma stretches the photo to this box.
+  object-position: bottom;
+}
+
+.dyo__diamond {
+  position: absolute;
+  top: 3.3%;
+  left: 34.25%;
+  width: 29.75%;
+  height: auto;
+}
+
+.dyo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+  width: 100%;
+  text-align: center;
+
+  .icon {
+    width: 4rem; // 64px
+    height: 4rem;
+  }
+
+  // Mobile shows only the buttons, full width.
+  @include mobile-only {
+    > :not(.dyo-card__button) {
+      display: none;
+    }
+
+    .dyo-card__button {
+      width: 100%;
+      min-height: 3.5rem;
+      @include type-overline-sm-medium;
+    }
+  }
+
+  @include desktop {
+    .dyo-card__button {
+      margin-top: $space-2; // 24px from the text
+    }
+  }
+}
+
+.dyo-card__title {
+  margin-top: $space-2; // 24px from the icon
+  @include type-heading-caps-xl;
+}
+
+.dyo-card__text {
+  padding-inline: $space-6;
+  @include type-body-md-regular;
+}
