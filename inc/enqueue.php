@@ -25,6 +25,7 @@ function sky_enqueue_assets() {
 	wp_enqueue_style( 'sky-adobe-fonts', 'https://use.typekit.net/xcs1hir.css', array(), null );
 
 	wp_enqueue_style( 'sky-main', get_template_directory_uri() . '/assets/css/main.css', array( 'sky-adobe-fonts' ), sky_asset_version( 'assets/css/main.css' ) );
+	wp_add_inline_style( 'sky-main', sky_heading_font_faces() );
 
 	wp_enqueue_script(
 		'sky-menu',
@@ -80,3 +81,42 @@ function sky_resource_hints( $urls, $relation_type ) {
 	return $urls;
 }
 add_filter( 'wp_resource_hints', 'sky_resource_hints', 10, 2 );
+
+/**
+ * @font-face rules for BD Megalona, the heading font, for the files that exist.
+ *
+ * The font is licensed, so its .woff2 files are not in Git: they're copied
+ * into assets/fonts/ on each machine. A rule is only printed when its file is
+ * there, so browsers never request a missing file. Until then, headings use
+ * the fallback fonts in $font-heading (assets/scss/_variables.scss).
+ *
+ * @return string CSS for wp_add_inline_style().
+ */
+function sky_heading_font_faces() {
+	$faces = array(
+		'BDMegalona-Thin'             => array( 100, 'normal' ),
+		'BDMegalona-ExtraLight'       => array( 200, 'normal' ),
+		'BDMegalona-UltraLight'       => array( 250, 'normal' ),
+		'BDMegalona-Light'            => array( 300, 'normal' ),
+		'BDMegalona-ThinItalic'       => array( 100, 'italic' ),
+		'BDMegalona-ExtraLightItalic' => array( 200, 'italic' ),
+		'BDMegalona-LightItalic'      => array( 300, 'italic' ),
+	);
+
+	$css = '';
+	foreach ( $faces as $file => $face ) {
+		$path = 'assets/fonts/' . $file . '.woff2';
+		if ( ! file_exists( get_template_directory() . '/' . $path ) ) {
+			continue;
+		}
+		$css .= sprintf(
+			"@font-face{font-family:'BD Megalona';src:url('%s') format('woff2');font-weight:%d;font-style:%s;font-display:swap}
+",
+			esc_url( get_template_directory_uri() . '/' . $path ),
+			$face[0],
+			$face[1]
+		);
+	}
+
+	return $css;
+}
