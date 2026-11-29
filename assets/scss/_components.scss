@@ -63,6 +63,22 @@
   }
 }
 
+// Centred, with a larger heading and no button (Education Center's Featured Education).
+.section-header--centered {
+  @include desktop {
+    justify-content: center;
+    text-align: center;
+
+    .section-header__heading {
+      @include type-heading-caps-2xl;
+    }
+
+    .section-header__intro {
+      @include type-body-lg-regular;
+    }
+  }
+}
+
 // The header button shows on desktop; on mobile the same link sits under the section.
 .section-header__button {
   flex-shrink: 0;

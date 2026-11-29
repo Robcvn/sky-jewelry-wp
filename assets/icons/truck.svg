@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Truck">
+<path id="Vector" d="M16 36H30M8 36H4V12H34V32" stroke-width="0.75" stroke-miterlimit="10" stroke="#746345"/>
+<path id="Vector_2" d="M38 36H44V24L40 18H34V32" stroke-width="0.75" stroke-miterlimit="10" stroke="#746345"/>
+<path id="Vector_3" d="M38 36C38 38.2091 36.2091 40 34 40C31.7909 40 30 38.2091 30 36C30 33.7909 31.7909 32 34 32C36.2091 32 38 33.7909 38 36Z" stroke-width="0.75" stroke-miterlimit="10" stroke="#746345"/>
+<path id="Vector_4" d="M16 36C16 38.2091 14.2091 40 12 40C9.79086 40 8 38.2091 8 36C8 33.7909 9.79086 32 12 32C14.2091 32 16 33.7909 16 36Z" stroke-width="0.75" stroke-miterlimit="10" stroke="#746345"/>
+<path id="Vector_5" d="M44 24H34" stroke-width="0.75" stroke-miterlimit="10" stroke="#746345"/>
+<path id="Vector_6" d="M34 28H4" stroke-width="0.75" stroke-miterlimit="10" stroke="#746345"/>
+</g>
+</svg>

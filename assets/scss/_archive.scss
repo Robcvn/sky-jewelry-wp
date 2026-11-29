@@ -1,0 +1,394 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+// Lists of cards: the Education Center, topic pages, the blog and search.
+// Figma: Education Center (desktop 3565:101629 / 6963:54748 / 6963:55696,
+// mobile 3587:129570 / 7074:91849) and the Blog List.
+
+// ---------- Page hero: photo with the title on desktop, a plain title block on mobile ----------
+
+.page-hero {
+  position: relative;
+  @include container;
+  padding-top: $space-11;
+  text-align: center;
+
+  @include desktop {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    max-width: none;
+    height: 37.5rem; // 600px
+    padding: 0 0 $space-15;
+    overflow: hidden;
+    color: $color-white;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, black-alpha(0) 25%, black-alpha(40) 75%);
+    }
+  }
+}
+
+.page-hero__image {
+  display: none;
+
+  @include desktop {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.page-hero__caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-3;
+  padding-bottom: $space-6;
+  border-bottom: 1px solid $color-gold;
+
+  @include desktop {
+    gap: $space-6;
+    width: 51.25rem; // 820px
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.page-hero__heading {
+  @include type-heading-caps-lg;
+  @include heading-em;
+
+  @include desktop {
+    @include type-heading-caps-3xl;
+  }
+}
+
+.page-hero__intro {
+  @include type-body-sm-regular;
+
+  @include desktop {
+    max-width: 34.25rem; // 548px
+    @include type-body-lg-regular;
+    color: $color-ivory;
+  }
+}
+
+// ---------- The list area ----------
+
+.archive-body {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  padding-top: $space-6;
+  padding-bottom: $space-11;
+
+  @include desktop {
+    gap: $space-11;
+    padding-block: $space-15;
+  }
+}
+
+.archive-empty {
+  @include type-body-md-regular;
+}
+
+// ---------- Topic tiles ----------
+
+.topic-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include desktop {
+    gap: $space-6;
+  }
+}
+
+.topic-tiles__label {
+  @include type-overline-xs-medium;
+}
+
+.topic-tiles__list,
+.subtopics {
+  @include list-reset;
+  display: flex;
+  gap: $space-2;
+
+  // A sideways scroll on mobile, running to the screen edges.
+  @include mobile-only {
+    position: relative;
+    margin-inline: calc(-1 * #{$grid-margin});
+    padding: 0 $grid-margin $space-4;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: $color-leather black-alpha(10);
+
+    > li {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.topic-tiles__list {
+  @include desktop {
+    gap: $space-4;
+    padding: 0;
+    overflow: visible;
+
+    > li {
+      flex: 1 0 0;
+      min-width: 0;
+    }
+  }
+}
+
+.topic-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-1;
+  width: 7rem; // 112px
+  height: 4.125rem; // 66px
+  padding: $space-2;
+  background: $color-skin;
+  border: 1px solid black-alpha(20);
+  border-radius: $radius-4;
+  @include type-ui-2xs-medium;
+  text-align: center;
+  transition: border-color 0.2s ease;
+
+  .icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  &:hover,
+  &[aria-current='page'] {
+    border-color: $color-leather;
+  }
+
+  @include desktop {
+    width: auto;
+    height: auto;
+    padding: $space-3 $space-2;
+    @include type-overline-xs-medium;
+
+    .icon {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+}
+
+.subtopics {
+  @include desktop {
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin-top: 0;
+  }
+}
+
+.subtopic {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-2 $space-3;
+  background: $color-skin;
+  border: 1px solid black-alpha(20);
+  border-radius: $radius-4;
+  @include type-ui-xs-medium;
+  white-space: nowrap;
+
+  &:hover,
+  &[aria-current='page'] {
+    border-color: $color-leather;
+  }
+
+  @include desktop {
+    justify-content: center;
+    min-width: 10.5rem; // 168px
+    padding: 0.78rem $space-4;
+    @include type-ui-sm-medium;
+  }
+}
+
+.subtopic__count {
+  @include mobile-only {
+    display: none;
+  }
+}
+
+// ---------- Toolbar ----------
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.toolbar--desktop-only {
+  @include mobile-only {
+    display: none;
+  }
+}
+
+.toolbar__count {
+  @include type-ui-sm-regular;
+}
+
+.toolbar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-6;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem; // 40px
+  padding-left: $space-4; // 12px + 4px text inset
+  background: $color-skin;
+  border: 1px solid $color-gold;
+  border-radius: $radius-4;
+  @include type-ui-xs-regular;
+  cursor: pointer;
+
+  &:focus-within {
+    outline: 2px solid $color-leather;
+    outline-offset: 2px;
+  }
+
+  .icon {
+    position: absolute;
+    top: 50%;
+    right: $space-3;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+}
+
+.dropdown__label {
+  padding-right: 0.25em;
+}
+
+.dropdown__select {
+  height: 100%;
+  padding: 0 2.25rem 0 0; // room for the chevron
+  background: transparent;
+  border: 0;
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+  field-sizing: content; // As wide as the chosen option, where supported.
+
+  &:focus {
+    outline: none; // The label shows the focus ring instead.
+  }
+}
+
+// ---------- Grid and badge ----------
+
+.post-grid {
+  display: grid;
+  gap: $space-8;
+
+  @include desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-11 $space-6;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: $space-1;
+  padding: $space-1 0.625rem;
+  background: $color-skin;
+  border: 1px solid black-alpha(20);
+  border-radius: 999px;
+  @include type-overline-xs-medium;
+
+  @include desktop {
+    margin-bottom: $space-2;
+  }
+}
+
+// ---------- Pagination ----------
+
+.pagination {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2rem;
+}
+
+.pagination__step.is-disabled {
+  color: black-alpha(50);
+
+  .icon {
+    opacity: 0.5;
+  }
+}
+
+.pagination__numbers {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  transform: translate(-50%, -50%);
+
+  .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem; // 24px
+    height: 1.5rem;
+    border: 1px solid $color-leather;
+    border-radius: 999px;
+    @include type-ui-xs-medium;
+
+    @include desktop {
+      width: 2rem; // 32px
+      height: 2rem;
+    }
+  }
+
+  .current {
+    background: $color-leather;
+    color: $color-white;
+  }
+
+  a.page-numbers:hover {
+    background: $color-ivory;
+  }
+
+  // The "…" gap is drawn as a short line, as in Figma.
+  .dots {
+    width: 1rem;
+    height: 0;
+    overflow: hidden;
+    border: 0;
+    border-top: 1px solid $color-leather;
+    border-radius: 0;
+    color: transparent;
+  }
+}

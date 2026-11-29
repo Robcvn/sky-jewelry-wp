@@ -1,0 +1,120 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+// Guarantee strip. Figma: Education Center (desktop 3565:101691, mobile 3587:129646) and the Blog List.
+
+.guarantee-strip {
+  padding-block: $space-11;
+
+  @include desktop {
+    padding-block: $space-15;
+  }
+}
+
+.guarantee-strip--ivory {
+  background: $color-ivory;
+}
+
+.guarantee-strip--skin {
+  background: $color-skin;
+  border-top: 1px solid black-alpha(20);
+}
+
+.guarantee-strip__inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  @include desktop {
+    gap: $space-11;
+  }
+}
+
+.guarantee-strip__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-3;
+  text-align: center;
+
+  @include desktop {
+    gap: $space-4;
+  }
+}
+
+.guarantee-strip__eyebrow {
+  @include type-overline-sm-medium;
+}
+
+.guarantee-strip__heading {
+  @include type-heading-caps-lg;
+
+  @include desktop {
+    @include type-heading-caps-xl;
+  }
+}
+
+.guarantee-strip__list {
+  @include list-reset;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  @include desktop {
+    flex-direction: row;
+  }
+}
+
+.guarantee-strip__item {
+  display: flex;
+  gap: $space-1;
+
+  .icon {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding-inline: $space-2;
+  }
+
+  @include desktop {
+    flex: 1 0 0;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-2;
+    min-width: 0;
+    text-align: center;
+
+    .icon {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    > div {
+      gap: $space-2;
+    }
+  }
+}
+
+.guarantee-strip__title {
+  @include type-ui-sm-medium;
+
+  @include desktop {
+    @include type-ui-xs-medium;
+  }
+}
+
+.guarantee-strip__text {
+  @include type-ui-2xs-regular;
+
+  @include desktop {
+    @include type-ui-xs-regular;
+  }
+}

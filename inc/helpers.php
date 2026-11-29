@@ -183,3 +183,32 @@ function sky_education_topic( $post = null ) {
 	$parent = get_term( $terms[0]->parent, 'sky_education_topic' );
 	return $parent instanceof WP_Term ? $parent : null;
 }
+
+/**
+ * The sections of a post, for its section list: every level 2 Heading block
+ * that has an HTML anchor (Block settings > Advanced > HTML anchor).
+ *
+ * The link text is the block's name, if one was set (List View > Rename),
+ * so a long heading can have a short label; otherwise the heading text.
+ *
+ * @param int|WP_Post|null $post Post, or the current post.
+ * @return array[] Each [ 'id' => anchor, 'label' => link text ].
+ */
+function sky_content_sections( $post = null ) {
+	$sections = array();
+
+	foreach ( parse_blocks( get_post_field( 'post_content', $post ) ) as $block ) {
+		$attrs = $block['attrs'];
+		if ( 'core/heading' !== $block['blockName'] || empty( $attrs['anchor'] ) || ( $attrs['level'] ?? 2 ) !== 2 ) {
+			continue;
+		}
+
+		$label      = $attrs['metadata']['name'] ?? wp_strip_all_tags( $block['innerHTML'] );
+		$sections[] = array(
+			'id'    => $attrs['anchor'],
+			'label' => trim( $label ),
+		);
+	}
+
+	return $sections;
+}

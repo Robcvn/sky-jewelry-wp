@@ -1,0 +1,502 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+// Articles: education entries, blog posts and plain pages.
+// Figma: Resource Detail (desktop 3565:101773, mobile 3587:129748 / 4142:57639),
+// Post Detail (desktop 3565:102017, mobile 3587:130026).
+
+// ---------- Hero with a photo on every screen size (entries) ----------
+
+.page-hero--photo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: none;
+  height: 30rem; // 480px
+  padding: 0 $space-5 $space-11;
+  overflow: hidden;
+  color: $color-white;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, black-alpha(0) 25%, black-alpha(40) 75%);
+  }
+
+  .page-hero__image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .page-hero__caption {
+    gap: $space-4;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .page-hero__heading {
+    @include type-heading-caps-xl;
+
+    @include desktop {
+      @include type-heading-caps-3xl;
+    }
+  }
+
+  .page-hero__intro {
+    max-width: 25rem; // 400px
+    @include type-body-md-regular;
+    color: $color-ivory;
+
+    @include desktop {
+      @include type-body-lg-regular;
+    }
+  }
+
+  @include desktop {
+    height: 37.5rem; // 600px
+    padding: 0 0 $space-15;
+
+    .page-hero__caption {
+      gap: $space-6;
+    }
+  }
+}
+
+.page-hero__back {
+  position: absolute;
+  top: $space-6;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+
+  @include desktop {
+    top: $space-11;
+  }
+}
+
+.page-hero__topic {
+  @include type-overline-xs-medium;
+  color: $color-white;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Small peach pill with an arrow ("All Resources", "All Posts").
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem; // 32px
+  padding: $space-2 $space-3;
+  background: $color-peach;
+  border: 1px solid $color-peach;
+  border-radius: 999px;
+  @include type-overline-xs-medium;
+  color: $color-leather;
+  white-space: nowrap;
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
+    margin-right: $space-2;
+  }
+
+  &:hover {
+    border-color: $color-leather;
+  }
+}
+
+.icon-flip {
+  transform: rotate(180deg);
+}
+
+// ---------- Layout: section list beside the article ----------
+
+.article-layout {
+  @include container;
+  padding-top: $space-10;
+  padding-bottom: $space-11;
+
+  // At 1440 wide: a 291px list, 133px gap, 824px article.
+  @include desktop {
+    display: grid;
+    grid-template-columns: minmax(0, 291fr) minmax(0, 824fr);
+    align-items: start;
+    column-gap: 10.657%;
+    padding-block: $space-15;
+  }
+}
+
+.article-layout__main {
+  grid-column: 2;
+  min-width: 0;
+}
+
+// ---------- Section list (desktop) and jump menu (mobile) ----------
+
+.section-nav {
+  @include desktop {
+    position: sticky;
+    top: $space-6;
+  }
+}
+
+.section-nav__label {
+  padding: $space-2 $space-4;
+  @include type-overline-xs-medium;
+}
+
+.section-nav__list {
+  @include list-reset;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-top: $space-2;
+}
+
+.section-nav__link {
+  display: block;
+  padding: $space-2 $space-4 $space-2 $space-3;
+  border-radius: $radius-4;
+  @include type-ui-sm-medium;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+
+  &:hover,
+  &[aria-current='true'] {
+    background: $color-ivory;
+  }
+}
+
+.section-nav__toggle {
+  display: none;
+}
+
+// Mobile: a floating button at the bottom right; the list opens above it.
+@include mobile-only {
+  .section-nav {
+    position: fixed;
+    right: $space-4;
+    bottom: $space-4;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $space-2;
+  }
+
+  .section-nav__panel {
+    display: none;
+    width: 17.5rem; // 280px
+    max-height: 60vh;
+    padding: $space-2;
+    overflow-y: auto;
+    background: $color-skin;
+    border: 1px solid $color-gold;
+    border-radius: $radius-4;
+    box-shadow: 0 4px 3px black-alpha(5), 0 10px 7.5px black-alpha(5);
+  }
+
+  .section-nav.is-open .section-nav__panel {
+    display: block;
+  }
+
+  .section-nav__label {
+    padding: $space-2 $space-3;
+  }
+
+  .section-nav__list {
+    gap: 0;
+    margin-top: 0;
+  }
+
+  .section-nav__toggle {
+    @include button-reset;
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    height: 2.5rem; // 40px
+    padding: 0 $space-3 0 $space-4;
+    background: $color-skin;
+    border: 1px solid $color-gold;
+    border-radius: $radius-4;
+    box-shadow: 0 4px 3px black-alpha(5), 0 10px 7.5px black-alpha(5);
+    @include type-ui-xs-regular;
+
+    .icon {
+      width: 1rem;
+      height: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    &[aria-expanded='true'] .icon {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+// ---------- Article body: core blocks from the editor ----------
+
+.entry-content {
+  @include type-p-md-regular;
+
+  @include desktop {
+    @include type-p-lg-regular;
+  }
+
+  > * + * {
+    margin-top: 1em; // 16px mobile, 18px desktop: one line's paragraph gap
+  }
+
+  h2,
+  h3,
+  h4 {
+    scroll-margin-top: $space-6;
+  }
+
+  h2 {
+    margin-top: $space-10;
+    margin-bottom: $space-5;
+    @include type-heading-lg;
+
+    @include desktop {
+      margin-top: $space-12; // 56px
+      margin-bottom: $space-7; // 28px
+      @include type-heading-2xl;
+    }
+  }
+
+  h3 {
+    margin-top: $space-8;
+    margin-bottom: $space-4;
+    @include type-heading-md;
+
+    @include desktop {
+      margin-top: $space-11; // 48px
+      margin-bottom: $space-6; // 24px
+      @include type-heading-xl;
+    }
+  }
+
+  h4 {
+    margin-top: $space-6;
+    margin-bottom: $space-3;
+    @include type-heading-sm;
+
+    @include desktop {
+      margin-top: $space-8;
+      @include type-heading-lg;
+    }
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  h2 + *,
+  h3 + *,
+  h4 + * {
+    margin-top: 0;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  // Images with captions
+  .wp-block-image,
+  .wp-block-gallery,
+  .wp-block-table {
+    margin: $space-8 0 0;
+
+    @include desktop {
+      margin-top: $space-11; // 48px
+    }
+  }
+
+  .wp-block-image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: $radius-4;
+  }
+
+  figcaption,
+  .wp-element-caption {
+    margin-top: $space-3;
+    @include type-body-sm-medium;
+
+    @include desktop {
+      margin-top: $space-4;
+      @include type-body-md-medium;
+    }
+  }
+
+  // Gallery: three across, captions under the images (core puts them on top of the image).
+  .wp-block-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-3;
+
+    @include desktop {
+      gap: $space-6;
+    }
+
+    // Core's gallery styles lay captions over the photos with a dark fade.
+    // These selectors match core's, plus .entry-content, so they win.
+    &.has-nested-images figure.wp-block-image {
+      display: block;
+      width: auto !important; // Core sets a calc() width for its own flex layout.
+      margin: 0;
+
+      &::before {
+        display: none;
+      }
+
+      img {
+        height: auto;
+        // Product shots on white blend into the page, as in Figma.
+        background: radial-gradient(circle, #fff, $color-skin);
+        mix-blend-mode: multiply;
+      }
+
+      figcaption {
+        position: static;
+        max-height: none;
+        margin-top: $space-3;
+        padding: 0;
+        overflow: visible;
+        background: none;
+        color: inherit;
+        text-align: left;
+        text-shadow: none;
+
+        @include desktop {
+          margin-top: $space-4;
+        }
+      }
+    }
+  }
+
+  // Lists: small round bullets.
+  ul,
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding-left: 1.3125rem;
+
+    @include desktop {
+      gap: $space-2;
+      padding-left: $space-6;
+    }
+  }
+
+  // Tables
+  table {
+    width: 100%;
+    border: 1px solid black-alpha(20);
+    border-collapse: collapse;
+  }
+
+  th {
+    height: $space-8;
+    padding: 0 $space-3;
+    background: $color-ivory;
+    border: 1px solid black-alpha(20);
+    @include type-overline-2xs-medium;
+    text-align: left;
+  }
+
+  td {
+    height: $space-9;
+    padding: $space-2 $space-3;
+    background: $color-skin;
+    border: 1px solid black-alpha(20);
+    @include type-ui-xs-regular;
+  }
+
+  .wp-block-table {
+    overflow-x: auto;
+  }
+}
+
+// ---------- Next Resource ----------
+
+.next-resource {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  margin-top: $space-10;
+  padding-top: $space-8;
+  border-top: 1px solid black-alpha(15);
+
+  @include desktop {
+    flex-direction: row;
+    align-items: center;
+    gap: $space-10;
+    margin-top: $space-11;
+    padding-top: $space-11;
+  }
+}
+
+.next-resource__media {
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: $radius-4;
+
+  @include desktop {
+    width: 18.3125rem; // 293px
+  }
+}
+
+.next-resource__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.next-resource__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-4;
+}
+
+.next-resource__eyebrow {
+  margin-bottom: -$space-2; // 8px to the title
+  @include type-overline-xs-medium;
+}
+
+.next-resource__title {
+  @include type-heading-md;
+
+  @include desktop {
+    @include type-heading-lg;
+  }
+}
+
+.next-resource__excerpt {
+  @include type-body-sm-regular;
+
+  @include desktop {
+    @include type-body-md-regular;
+  }
+}
+
+.next-resource .text-button {
+  margin-top: $space-2;
+}

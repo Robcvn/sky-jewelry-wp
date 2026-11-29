@@ -34,6 +34,24 @@ function sky_enqueue_assets() {
 		array( 'strategy' => 'defer', 'in_footer' => true )
 	);
 
+	// Registered only: template-parts/archive-toolbar.php enqueues it where there's a toolbar.
+	wp_register_script(
+		'sky-filters',
+		get_template_directory_uri() . '/assets/js/filters.js',
+		array(),
+		sky_asset_version( 'assets/js/filters.js' ),
+		array( 'strategy' => 'defer', 'in_footer' => true )
+	);
+
+	// Registered only: template-parts/section-nav.php enqueues it where there's a section list.
+	wp_register_script(
+		'sky-section-nav',
+		get_template_directory_uri() . '/assets/js/section-nav.js',
+		array(),
+		sky_asset_version( 'assets/js/section-nav.js' ),
+		array( 'strategy' => 'defer', 'in_footer' => true )
+	);
+
 	// Registered only: template-parts/accordion.php enqueues it on pages that have an accordion.
 	wp_register_script(
 		'sky-accordion',

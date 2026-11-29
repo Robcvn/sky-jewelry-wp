@@ -22,6 +22,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+// Anything with the hidden attribute stays hidden, whatever its display style.
+[hidden] {
+  display: none !important;
+}
+
 img,
 svg {
   display: block;
