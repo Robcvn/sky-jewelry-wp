@@ -429,6 +429,10 @@
 
   .wp-block-table {
     overflow-x: auto;
+
+    thead {
+      border-bottom: 0; // Core draws a 3px line under the header row; Figma has a hairline.
+    }
   }
 }
 
