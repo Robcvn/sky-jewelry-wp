@@ -73,11 +73,18 @@ function sky_menu_item_is_current( $item ) {
 /**
  * URL of the Support page (the Sky Guarantee page), with an optional #anchor.
  *
+ * The page is chosen in Site Settings > Contact. If none is chosen, the page
+ * with the slug "the-sky-guarantee" is used.
+ *
  * @param string $anchor Section anchor, e.g. 'contact' or 'faqs'.
  * @return string
  */
 function sky_support_url( $anchor = '' ) {
-	$page = get_page_by_path( 'the-sky-guarantee' );
-	$url  = $page ? get_permalink( $page ) : home_url( '/the-sky-guarantee/' );
+	$page = sky_option( 'support_page' );
+	if ( ! $page ) {
+		$page = get_page_by_path( 'the-sky-guarantee' );
+	}
+
+	$url = $page ? get_permalink( $page ) : home_url( '/the-sky-guarantee/' );
 	return $anchor ? $url . '#' . $anchor : $url;
 }

@@ -5,8 +5,6 @@ node_modules/
 assets/fonts/*.woff2
 
 # Notes and tools that live outside the theme
-CLAUDE.md
-.claude/
 docs/
 
 # System and editor files

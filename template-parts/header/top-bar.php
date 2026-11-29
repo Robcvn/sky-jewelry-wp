@@ -3,7 +3,8 @@
  * Top bar: the Contact link on the left and the demo notice in the middle.
  *
  * Figma Top Bar (desktop 3565:101344, mobile 7479:101763). The design's sale
- * countdown is replaced by the demo notice (Rob's decision, build plan section 7).
+ * countdown is replaced by the demo notice, because this build has no shop and
+ * the site should say it's a demo.
  *
  * @package Sky_Jewelry
  */

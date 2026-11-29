@@ -146,8 +146,11 @@
   @include type-body-xs-regular;
   color: $color-ivory;
 
+  // Underlined, so the links aren't told apart by colour alone.
   a {
     color: $color-gold;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 
   @include desktop {

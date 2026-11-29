@@ -121,6 +121,28 @@
             "new_lines": ""
         },
         {
+            "key": "field_site_support_page",
+            "label": "Support page",
+            "name": "support_page",
+            "type": "post_object",
+            "instructions": "The page that Contact, Locations and FAQs links go to (with #contact or #faqs). If empty, the page at /the-sky-guarantee/ is used.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "page"
+            ],
+            "taxonomy": "",
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "ui": 1
+        },
+        {
             "key": "field_site_text_us_link",
             "label": "Text Us link",
             "name": "text_us_link",
@@ -661,5 +683,5 @@
     "active": true,
     "description": "Top bar, contact details, footer, social links, guarantee strip and archive settings.",
     "show_in_rest": 0,
-    "modified": 1795909552
+    "modified": 1795913625
 }

@@ -4,7 +4,7 @@
  * and the copyright line with the demo note.
  *
  * Figma: Footer (desktop 3565:101511, mobile 3587:124729). The payment
- * icons are left out (Rob's decision, build plan section 7).
+ * icons are left out because this build has no shop.
  *
  * @package Sky_Jewelry
  */
