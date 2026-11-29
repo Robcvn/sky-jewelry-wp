@@ -1,0 +1,118 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../typography' as *;
+
+// Feature grid: photo cards, the first one wide.
+// Desktop: 824 + 400 on the first row, three 400s on the second, 500px tall.
+// Mobile: the first card full width and 360px tall, then two across at 4:5.
+// Figma: Home 3565:101384 (desktop), 3587:124595 (mobile).
+
+.feature-grid {
+  padding-block: $space-11;
+
+  @include desktop {
+    padding-block: 0 $space-15; // Figma's frame starts right under Design Your Own
+  }
+}
+
+.feature-grid__list {
+  @include list-reset;
+  @include container;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-2;
+
+  @include desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-6;
+  }
+}
+
+.feature-grid__item {
+  aspect-ratio: 4 / 5;
+
+  &:first-child {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    height: 22.5rem; // 360px
+  }
+
+  @include desktop {
+    aspect-ratio: auto;
+    height: 31.25rem; // 500px
+
+    &:first-child {
+      height: 31.25rem;
+    }
+  }
+}
+
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding-inline: $space-3;
+  overflow: hidden;
+  background: $color-ivory;
+  border-radius: $radius-4;
+  color: $color-skin;
+  text-align: center;
+
+  // Darkens the lower part of the photo under the text.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0.4) 75%);
+  }
+
+  @include desktop {
+    padding-inline: $space-6;
+  }
+}
+
+.feature-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.feature-card:hover .feature-card__image {
+  transform: scale(1.03);
+}
+
+.feature-card__title,
+.feature-card__cta {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card__title {
+  padding-block: $space-3;
+  @include type-heading-sm;
+
+  @include desktop {
+    padding-block: $space-6;
+    @include type-heading-md;
+  }
+}
+
+.feature-card__cta {
+  padding: $space-4 0 $space-5; // 12px + 4px, 16px + 4px
+  border-top: 1px solid white-alpha(20);
+  @include type-overline-xs-medium;
+
+  @include desktop {
+    padding-block: $space-5;
+  }
+}
+
+.feature-card:hover .feature-card__cta {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
