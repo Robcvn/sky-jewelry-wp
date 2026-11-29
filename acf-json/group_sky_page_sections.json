@@ -1,0 +1,1110 @@
+{
+    "key": "group_sky_page_sections",
+    "title": "Page sections",
+    "fields": [
+        {
+            "key": "field_page_sections",
+            "label": "Sections",
+            "name": "sections",
+            "type": "flexible_content",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layouts": {
+                "layout_hero": {
+                    "key": "layout_hero",
+                    "name": "hero",
+                    "label": "Hero",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_hero_image",
+                            "label": "Image",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "preview_size": "medium",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "parent_layout": "layout_hero",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_hero_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_hero",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_hero_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Wrap one word in <em></em> to set it in italics, e.g. <em>the</em> Sky Guarantee. This is the page title (h1).",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_hero",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_hero_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "new_lines": "",
+                            "parent_layout": "layout_hero",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_hero_buttons",
+                            "label": "Buttons",
+                            "name": "buttons",
+                            "type": "repeater",
+                            "instructions": "The large links along the bottom of the photo. One button fills the width.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 2,
+                            "collapsed": "",
+                            "button_label": "Add button",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ps_hero_buttons_icon",
+                                    "label": "Icon",
+                                    "name": "icon",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "hero-setting": "Ring setting",
+                                        "hero-band": "Band",
+                                        "hero-map-pin": "Map pin"
+                                    },
+                                    "default_value": false,
+                                    "return_format": "value",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "ui": 0,
+                                    "ajax": 0,
+                                    "placeholder": "",
+                                    "parent": "field_ps_hero_buttons"
+                                },
+                                {
+                                    "key": "field_ps_hero_buttons_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "70",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent": "field_ps_hero_buttons"
+                                }
+                            ],
+                            "parent_layout": "layout_hero",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_hero_module": {
+                    "key": "layout_hero_module",
+                    "name": "hero_module",
+                    "label": "Hero module",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_hero_module_image",
+                            "label": "Image",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "preview_size": "medium",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "parent_layout": "layout_hero_module",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_hero_module_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_hero_module",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_hero_module_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Wrap one word in <em></em> to set it in italics, e.g. <em>the</em> Sky Guarantee.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_hero_module",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_hero_module_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "new_lines": "",
+                            "parent_layout": "layout_hero_module",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_hero_module_link",
+                            "label": "Button",
+                            "name": "link",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_layout": "layout_hero_module",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_media_text": {
+                    "key": "layout_media_text",
+                    "name": "media_text",
+                    "label": "Image and text",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_media_text_image",
+                            "label": "Image",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "preview_size": "medium",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "parent_layout": "layout_media_text",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_media_text_image_position",
+                            "label": "Image position",
+                            "name": "image_position",
+                            "type": "button_group",
+                            "instructions": "On desktop. On mobile the image is always on top.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "left": "Left",
+                                "right": "Right"
+                            },
+                            "default_value": "right",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_media_text",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_media_text_text_size",
+                            "label": "Text size",
+                            "name": "text_size",
+                            "type": "button_group",
+                            "instructions": "Large is the Our Story size.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "standard": "Standard",
+                                "large": "Large"
+                            },
+                            "default_value": "standard",
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "layout": "horizontal",
+                            "parent_layout": "layout_media_text",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_media_text_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Wrap one word in <em></em> to set it in italics, e.g. <em>the</em> Sky Guarantee.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_media_text",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_media_text_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 4,
+                            "new_lines": "",
+                            "parent_layout": "layout_media_text",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_media_text_details",
+                            "label": "Details",
+                            "name": "details",
+                            "type": "repeater",
+                            "instructions": "Optional label and text pairs under a dividing line, e.g. Our Philosophy.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Add detail",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ps_media_text_details_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "parent": "field_ps_media_text_details"
+                                },
+                                {
+                                    "key": "field_ps_media_text_details_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "70",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "rows": 3,
+                                    "new_lines": "",
+                                    "parent": "field_ps_media_text_details"
+                                }
+                            ],
+                            "parent_layout": "layout_media_text",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_media_text_links",
+                            "label": "Buttons",
+                            "name": "links",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 2,
+                            "collapsed": "",
+                            "button_label": "Add button",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ps_media_text_links_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent": "field_ps_media_text_links"
+                                }
+                            ],
+                            "parent_layout": "layout_media_text",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_statement": {
+                    "key": "layout_statement",
+                    "name": "statement",
+                    "label": "Statement",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_statement_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_statement",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_statement_statement",
+                            "label": "Statement",
+                            "name": "statement",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 3,
+                            "new_lines": "",
+                            "parent_layout": "layout_statement",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_education_feature": {
+                    "key": "layout_education_feature",
+                    "name": "education_feature",
+                    "label": "Education feature",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_education_feature_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Wrap one word in <em></em> to set it in italics, e.g. <em>the</em> Sky Guarantee.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_education_feature",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_education_feature_link",
+                            "label": "Button",
+                            "name": "link",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_layout": "layout_education_feature",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_education_feature_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "new_lines": "",
+                            "parent_layout": "layout_education_feature",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_education_feature_entries",
+                            "label": "Entries",
+                            "name": "entries",
+                            "type": "relationship",
+                            "instructions": "Up to 5. The first one is shown large.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "sky_education"
+                            ],
+                            "taxonomy": "",
+                            "filters": [
+                                "search",
+                                "taxonomy"
+                            ],
+                            "return_format": "id",
+                            "min": 1,
+                            "max": 5,
+                            "elements": [
+                                "featured_image"
+                            ],
+                            "parent_layout": "layout_education_feature",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_reviews": {
+                    "key": "layout_reviews",
+                    "name": "reviews",
+                    "label": "Reviews",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_reviews_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Wrap one word in <em></em> to set it in italics, e.g. <em>the</em> Sky Guarantee.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_reviews",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_reviews_rating",
+                            "label": "Average rating",
+                            "name": "rating",
+                            "type": "number",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "min": 0,
+                            "max": 5,
+                            "step": 0.1,
+                            "parent_layout": "layout_reviews",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_reviews_review_count",
+                            "label": "Review count",
+                            "name": "review_count",
+                            "type": "text",
+                            "instructions": "e.g. 200 Reviews",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_reviews",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_reviews_reviews",
+                            "label": "Reviews",
+                            "name": "reviews",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 1,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Add review",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ps_reviews_reviews_name",
+                                    "label": "Name",
+                                    "name": "name",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "parent": "field_ps_reviews_reviews"
+                                },
+                                {
+                                    "key": "field_ps_reviews_reviews_date",
+                                    "label": "Date",
+                                    "name": "date",
+                                    "type": "date_picker",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "display_format": "F j, Y",
+                                    "return_format": "M j, Y",
+                                    "first_day": 0,
+                                    "parent": "field_ps_reviews_reviews"
+                                },
+                                {
+                                    "key": "field_ps_reviews_reviews_stars",
+                                    "label": "Stars",
+                                    "name": "stars",
+                                    "type": "number",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "min": 1,
+                                    "max": 5,
+                                    "step": 1,
+                                    "parent": "field_ps_reviews_reviews"
+                                },
+                                {
+                                    "key": "field_ps_reviews_reviews_text",
+                                    "label": "Review",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "rows": 4,
+                                    "new_lines": "",
+                                    "parent": "field_ps_reviews_reviews"
+                                }
+                            ],
+                            "parent_layout": "layout_reviews",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_latest_posts": {
+                    "key": "layout_latest_posts",
+                    "name": "latest_posts",
+                    "label": "Latest posts",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_latest_posts_eyebrow",
+                            "label": "Eyebrow",
+                            "name": "eyebrow",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_latest_posts",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_latest_posts_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Wrap one word in <em></em> to set it in italics, e.g. <em>the</em> Sky Guarantee.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_latest_posts",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_latest_posts_link",
+                            "label": "Button",
+                            "name": "link",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_layout": "layout_latest_posts",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_latest_posts_posts",
+                            "label": "Posts",
+                            "name": "posts",
+                            "type": "relationship",
+                            "instructions": "Up to 3. Leave empty to show the 3 newest posts.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "post"
+                            ],
+                            "taxonomy": "",
+                            "filters": [
+                                "search",
+                                "taxonomy"
+                            ],
+                            "return_format": "id",
+                            "min": "",
+                            "max": 3,
+                            "elements": [
+                                "featured_image"
+                            ],
+                            "parent_layout": "layout_latest_posts",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_faqs": {
+                    "key": "layout_faqs",
+                    "name": "faqs",
+                    "label": "FAQs",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ps_faqs_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "Wrap one word in <em></em> to set it in italics, e.g. <em>the</em> Sky Guarantee.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_faqs",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_faqs_link",
+                            "label": "Button",
+                            "name": "link",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "parent_layout": "layout_faqs",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_faqs_text",
+                            "label": "Text",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "new_lines": "",
+                            "parent_layout": "layout_faqs",
+                            "parent": "field_page_sections"
+                        },
+                        {
+                            "key": "field_ps_faqs_items",
+                            "label": "Questions",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 1,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Add question",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_ps_faqs_items_question",
+                                    "label": "Question",
+                                    "name": "question",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "parent": "field_ps_faqs_items"
+                                },
+                                {
+                                    "key": "field_ps_faqs_items_answer",
+                                    "label": "Answer",
+                                    "name": "answer",
+                                    "type": "wysiwyg",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "tabs": "visual",
+                                    "toolbar": "basic",
+                                    "media_upload": 0,
+                                    "delay": 0,
+                                    "parent": "field_ps_faqs_items"
+                                }
+                            ],
+                            "parent_layout": "layout_faqs",
+                            "parent": "field_page_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            },
+            "min": "",
+            "max": "",
+            "button_label": "Add section"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            },
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "default"
+            },
+            {
+                "param": "page_type",
+                "operator": "!=",
+                "value": "posts_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "The sections that build Home, Our Story and other default-template pages.",
+    "show_in_rest": 0,
+    "modified": 1795914079
+}

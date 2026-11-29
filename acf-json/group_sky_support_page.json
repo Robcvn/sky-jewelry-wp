@@ -1,0 +1,801 @@
+{
+    "key": "group_sky_support_page",
+    "title": "Support page",
+    "fields": [
+        {
+            "key": "field_support_hero_image",
+            "label": "Hero image",
+            "name": "hero_image",
+            "type": "image",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "medium",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": ""
+        },
+        {
+            "key": "field_support_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Wrap one word in <em></em> to set it in italics. The page title (h1) on desktop.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_support_heading_mobile",
+            "label": "Heading on mobile",
+            "name": "heading_mobile",
+            "type": "text",
+            "instructions": "Shown below 1024px wide instead. Optional.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_support_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_support_nav_label",
+            "label": "Section list heading",
+            "name": "nav_label",
+            "type": "text",
+            "instructions": "e.g. Sky Guarantee",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_support_support_sections",
+            "label": "Sections",
+            "name": "support_sections",
+            "type": "flexible_content",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layouts": {
+                "layout_contact_block": {
+                    "key": "layout_contact_block",
+                    "name": "contact_block",
+                    "label": "Contact",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_sp_contact_block_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_contact_block",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_contact_block_nav_label",
+                            "label": "Side list label",
+                            "name": "nav_label",
+                            "type": "text",
+                            "instructions": "Shown in the section list.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_contact_block",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_contact_block_anchor",
+                            "label": "Anchor",
+                            "name": "anchor",
+                            "type": "text",
+                            "instructions": "Lowercase, no spaces, e.g. contact or faqs. Links use #anchor, so keep it when renaming.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_contact_block",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_contact_block_locations_heading",
+                            "label": "Locations heading",
+                            "name": "locations_heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_contact_block",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_contact_block_locations",
+                            "label": "Locations",
+                            "name": "locations",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 1,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Add location",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_sp_contact_block_locations_address",
+                                    "label": "Address",
+                                    "name": "address",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "rows": 3,
+                                    "new_lines": "",
+                                    "parent": "field_sp_contact_block_locations"
+                                },
+                                {
+                                    "key": "field_sp_contact_block_locations_hours",
+                                    "label": "Business hours",
+                                    "name": "hours",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "rows": 3,
+                                    "new_lines": "",
+                                    "parent": "field_sp_contact_block_locations"
+                                }
+                            ],
+                            "parent_layout": "layout_contact_block",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_contact_block_cards",
+                            "label": "Contact cards",
+                            "name": "cards",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Add card",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_sp_contact_block_cards_icon",
+                                    "label": "Icon",
+                                    "name": "icon",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "20",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "map-pin": "Map pin",
+                                        "mail": "Email",
+                                        "phone": "Phone",
+                                        "calendar": "Calendar",
+                                        "text-message": "Text message",
+                                        "warranty": "Warranty",
+                                        "truck": "Shipping",
+                                        "money-back-guarantee": "Money back",
+                                        "diamond-experts": "Diamond experts",
+                                        "natural-diamond": "Diamond",
+                                        "repair": "Repair",
+                                        "shine": "Cleaning",
+                                        "question-mark": "Question"
+                                    },
+                                    "default_value": false,
+                                    "return_format": "value",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "ui": 0,
+                                    "ajax": 0,
+                                    "placeholder": "",
+                                    "parent": "field_sp_contact_block_cards"
+                                },
+                                {
+                                    "key": "field_sp_contact_block_cards_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "25",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "parent": "field_sp_contact_block_cards"
+                                },
+                                {
+                                    "key": "field_sp_contact_block_cards_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "25",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "parent": "field_sp_contact_block_cards"
+                                },
+                                {
+                                    "key": "field_sp_contact_block_cards_link",
+                                    "label": "Link",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent": "field_sp_contact_block_cards"
+                                }
+                            ],
+                            "parent_layout": "layout_contact_block",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_contact_block_form_heading",
+                            "label": "Form heading",
+                            "name": "form_heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_contact_block",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_contact_block_form",
+                            "label": "Form",
+                            "name": "form",
+                            "type": "post_object",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "wpcf7_contact_form"
+                            ],
+                            "taxonomy": "",
+                            "return_format": "id",
+                            "multiple": 0,
+                            "allow_null": 1,
+                            "ui": 1,
+                            "parent_layout": "layout_contact_block",
+                            "parent": "field_support_support_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_icon_cards": {
+                    "key": "layout_icon_cards",
+                    "name": "icon_cards",
+                    "label": "Icon cards",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_sp_icon_cards_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_icon_cards",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_icon_cards_nav_label",
+                            "label": "Side list label",
+                            "name": "nav_label",
+                            "type": "text",
+                            "instructions": "Shown in the section list.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_icon_cards",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_icon_cards_anchor",
+                            "label": "Anchor",
+                            "name": "anchor",
+                            "type": "text",
+                            "instructions": "Lowercase, no spaces, e.g. contact or faqs. Links use #anchor, so keep it when renaming.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_icon_cards",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_icon_cards_intro",
+                            "label": "Intro",
+                            "name": "intro",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "new_lines": "",
+                            "parent_layout": "layout_icon_cards",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_icon_cards_cards",
+                            "label": "Cards",
+                            "name": "cards",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 1,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Add card",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_sp_icon_cards_cards_icon",
+                                    "label": "Icon",
+                                    "name": "icon",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "20",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "map-pin": "Map pin",
+                                        "mail": "Email",
+                                        "phone": "Phone",
+                                        "calendar": "Calendar",
+                                        "text-message": "Text message",
+                                        "warranty": "Warranty",
+                                        "truck": "Shipping",
+                                        "money-back-guarantee": "Money back",
+                                        "diamond-experts": "Diamond experts",
+                                        "natural-diamond": "Diamond",
+                                        "repair": "Repair",
+                                        "shine": "Cleaning",
+                                        "question-mark": "Question"
+                                    },
+                                    "default_value": false,
+                                    "return_format": "value",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "ui": 0,
+                                    "ajax": 0,
+                                    "placeholder": "",
+                                    "parent": "field_sp_icon_cards_cards"
+                                },
+                                {
+                                    "key": "field_sp_icon_cards_cards_title",
+                                    "label": "Title",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "parent": "field_sp_icon_cards_cards"
+                                },
+                                {
+                                    "key": "field_sp_icon_cards_cards_link",
+                                    "label": "Link (optional)",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "parent": "field_sp_icon_cards_cards"
+                                },
+                                {
+                                    "key": "field_sp_icon_cards_cards_text",
+                                    "label": "Text",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "rows": 2,
+                                    "new_lines": "",
+                                    "parent": "field_sp_icon_cards_cards"
+                                }
+                            ],
+                            "parent_layout": "layout_icon_cards",
+                            "parent": "field_support_support_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_faq_list": {
+                    "key": "layout_faq_list",
+                    "name": "faq_list",
+                    "label": "FAQ list",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_sp_faq_list_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_faq_list",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_faq_list_nav_label",
+                            "label": "Side list label",
+                            "name": "nav_label",
+                            "type": "text",
+                            "instructions": "Shown in the section list.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_faq_list",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_faq_list_anchor",
+                            "label": "Anchor",
+                            "name": "anchor",
+                            "type": "text",
+                            "instructions": "Lowercase, no spaces, e.g. contact or faqs. Links use #anchor, so keep it when renaming.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "25",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "parent_layout": "layout_faq_list",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_faq_list_intro",
+                            "label": "Intro",
+                            "name": "intro",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "maxlength": "",
+                            "rows": 2,
+                            "new_lines": "",
+                            "parent_layout": "layout_faq_list",
+                            "parent": "field_support_support_sections"
+                        },
+                        {
+                            "key": "field_sp_faq_list_items",
+                            "label": "Questions",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 1,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Add question",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_sp_faq_list_items_question",
+                                    "label": "Question",
+                                    "name": "question",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "placeholder": "",
+                                    "maxlength": "",
+                                    "parent": "field_sp_faq_list_items"
+                                },
+                                {
+                                    "key": "field_sp_faq_list_items_answer",
+                                    "label": "Answer",
+                                    "name": "answer",
+                                    "type": "wysiwyg",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "tabs": "visual",
+                                    "toolbar": "basic",
+                                    "media_upload": 0,
+                                    "delay": 0,
+                                    "parent": "field_sp_faq_list_items"
+                                }
+                            ],
+                            "parent_layout": "layout_faq_list",
+                            "parent": "field_support_support_sections"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            },
+            "min": "",
+            "max": "",
+            "button_label": "Add section"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/template-support.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Hero and sections of the Support (Sky Guarantee) page.",
+    "show_in_rest": 0,
+    "modified": 1795914079
+}
