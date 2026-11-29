@@ -1,0 +1,43 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use '../typography' as *;
+
+// Statement: a label over one large sentence. Figma: Our Story "The Foundations" (5110:36333).
+// There's no mobile frame; mobile uses the next heading size down.
+
+.statement {
+  padding-block: $space-11;
+  border-top: 1px solid black-alpha(20);
+
+  @include desktop {
+    padding-block: $space-15;
+  }
+}
+
+.statement__inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  @include desktop {
+    gap: $space-7;
+  }
+}
+
+.statement__eyebrow {
+  @include type-overline-sm-medium;
+
+  @include desktop {
+    @include type-overline-md-medium;
+  }
+}
+
+.statement__text {
+  max-width: 72.0625rem; // 1153px
+  @include type-heading-lg;
+
+  @include desktop {
+    @include type-heading-2xl;
+  }
+}
