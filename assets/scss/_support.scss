@@ -1,0 +1,358 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'typography' as *;
+
+// The Support page (Sky Guarantee). Figma: desktop 3565:101916 with the hidden
+// contact section 3565:101937; mobile 3587:129907.
+
+// ---------- Hero: taller, caption in the middle ----------
+
+.page-hero--centered {
+  align-items: center;
+  padding-bottom: 0;
+
+  .page-hero__heading {
+    max-width: 51.25rem; // 820px
+  }
+
+  @include desktop {
+    height: 47.25rem; // 756px
+    padding-bottom: 0;
+
+    .page-hero__caption {
+      gap: $space-10;
+    }
+  }
+}
+
+// ---------- Layout ----------
+
+.article-layout--support {
+  @include mobile-only {
+    padding-top: 0;
+  }
+}
+
+.support-sections {
+  display: flex;
+  flex-direction: column;
+  gap: $space-13; // 64px
+
+  @include mobile-only {
+    padding-top: $space-11;
+  }
+
+  @include desktop {
+    gap: $space-15; // 80px
+  }
+}
+
+// Mobile: the section list is a full-width bar under the hero, opening downwards.
+@include mobile-only {
+  .section-nav--bar {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-inline: calc(-1 * #{$grid-margin});
+
+    .section-nav__toggle {
+      order: -1;
+      justify-content: space-between;
+      height: 3.5rem; // 56px
+      padding: 0 $space-6; // 20px + 4px text inset
+      border: 0;
+      border-bottom: 1px solid black-alpha(10);
+      border-radius: 0;
+      box-shadow: none;
+      @include type-ui-sm-regular;
+    }
+
+    .section-nav__toggle[aria-expanded='true'] .icon {
+      transform: rotate(180deg);
+    }
+
+    .section-nav__panel {
+      position: absolute;
+      top: 100%;
+      right: $grid-margin;
+      left: $grid-margin;
+      width: auto;
+    }
+  }
+}
+
+// ---------- A support section ----------
+
+.support-section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+  scroll-margin-top: $space-6;
+
+  @include desktop {
+    gap: $space-10;
+  }
+}
+
+.support-section__intro {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include desktop {
+    gap: $space-6;
+  }
+}
+
+.support-section__heading {
+  @include type-heading-lg;
+
+  @include desktop {
+    @include type-heading-2xl;
+  }
+}
+
+.support-section__text {
+  @include type-p-sm-regular;
+
+  @include desktop {
+    @include type-p-md-regular;
+  }
+}
+
+// ---------- Contact: locations ----------
+
+.contact-locations {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.contact-locations__heading {
+  @include type-heading-md;
+}
+
+.contact-locations__list {
+  display: grid;
+  gap: $space-6;
+
+  @include desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact-location {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding-top: $space-4;
+  border-top: 1px solid black-alpha(10);
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+}
+
+.contact-location__address {
+  @include type-body-md-regular;
+}
+
+.contact-location__label {
+  @include type-overline-xs-medium;
+  color: black-alpha(50);
+}
+
+.contact-location__hours {
+  @include type-body-sm-regular;
+}
+
+// ---------- Icon cards ----------
+
+.icon-cards {
+  @include list-reset;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+
+  @include desktop {
+    &.icon-cards--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.icon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-4 $space-3;
+  background: $color-skin;
+  border: 1px solid $color-gold;
+  border-radius: $radius-8;
+  text-align: center;
+
+  > .icon {
+    width: 3rem; // 48px
+    height: 3rem;
+  }
+
+  @include desktop {
+    gap: $space-2;
+    padding: $space-6 $space-4;
+  }
+}
+
+.icon-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.icon-card__title {
+  @include type-ui-xs-medium;
+
+  @include desktop {
+    @include type-ui-sm-medium;
+  }
+}
+
+.icon-card__body {
+  @include type-ui-2xs-regular;
+
+  @include desktop {
+    @include type-ui-xs-regular;
+  }
+}
+
+.icon-card__link {
+  margin-top: $space-1;
+
+  @include mobile-only {
+    .icon {
+      display: none; // Figma's mobile cards show the link text only.
+    }
+  }
+
+  @include desktop {
+    margin-top: $space-2;
+  }
+}
+
+// ---------- "Send us a Message" form (Contact Form 7) ----------
+
+.support-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include desktop {
+    gap: $space-6;
+  }
+}
+
+.support-form__heading {
+  @include type-heading-md;
+
+  @include desktop {
+    @include type-heading-xl;
+  }
+}
+
+.support-form .wpcf7-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include desktop {
+    gap: $space-6;
+  }
+}
+
+// Two fields side by side from 1024 up, one per row below (build plan 2c).
+.form-row {
+  display: grid;
+  gap: $space-4;
+
+  @include desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-6;
+  }
+}
+
+.form-field .wpcf7-form-control-wrap {
+  display: block;
+}
+
+.form-input {
+  display: block;
+  width: 100%;
+  height: 3.5rem; // 56px
+  padding: 0 $space-5; // 16px + 4px text inset
+  background: $color-skin;
+  border: 1px solid $color-gold;
+  border-radius: $radius-4;
+  @include type-ui-sm-regular;
+  color: $color-leather;
+
+  &::placeholder {
+    color: black-alpha(50);
+  }
+
+  &:focus {
+    border-color: $color-leather;
+    outline: none;
+  }
+}
+
+textarea.form-input {
+  height: 10.5rem; // 168px
+  padding-block: 1.125rem; // 18px
+  resize: vertical;
+}
+
+.form-submit {
+  align-self: flex-start;
+  min-height: 2.5rem;
+  padding: $space-3 $space-6;
+  background: $color-leather;
+  border: 1px solid $color-leather;
+  border-radius: 999px;
+  @include type-overline-xs-medium;
+  color: $color-white;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-hazel;
+    border-color: $color-hazel;
+  }
+
+  @include desktop {
+    min-width: 12.5rem; // 200px
+    min-height: 3.5rem;
+    padding: $space-5 $space-8;
+    @include type-overline-sm-medium;
+  }
+}
+
+.support-form .wpcf7-not-valid-tip,
+.support-form .wpcf7-response-output {
+  @include type-body-xs-regular;
+  color: $color-error;
+}
+
+.support-form .wpcf7 form .wpcf7-response-output {
+  margin: 0;
+  padding: $space-3 $space-4;
+  border-radius: $radius-4;
+}
+
+.support-form .wpcf7 form.sent .wpcf7-response-output {
+  color: $color-success;
+}

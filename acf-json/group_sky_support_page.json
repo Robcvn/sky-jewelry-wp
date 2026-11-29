@@ -292,19 +292,17 @@
                                         "id": ""
                                     },
                                     "choices": {
-                                        "map-pin": "Map pin",
-                                        "mail": "Email",
-                                        "phone": "Phone",
-                                        "calendar": "Calendar",
+                                        "mail-large": "Email",
+                                        "warranty": "Warranty / support",
+                                        "calendar": "Appointment",
                                         "text-message": "Text message",
-                                        "warranty": "Warranty",
-                                        "truck": "Shipping",
-                                        "money-back-guarantee": "Money back",
+                                        "question-mark": "Question",
+                                        "money-back": "Money back",
                                         "diamond-experts": "Diamond experts",
-                                        "natural-diamond": "Diamond",
+                                        "conflict-free": "Conflict-free diamond",
+                                        "truck": "Shipping",
                                         "repair": "Repair",
-                                        "shine": "Cleaning",
-                                        "question-mark": "Question"
+                                        "shine": "Cleaning"
                                     },
                                     "default_value": false,
                                     "return_format": "value",
@@ -537,19 +535,17 @@
                                         "id": ""
                                     },
                                     "choices": {
-                                        "map-pin": "Map pin",
-                                        "mail": "Email",
-                                        "phone": "Phone",
-                                        "calendar": "Calendar",
+                                        "mail-large": "Email",
+                                        "warranty": "Warranty / support",
+                                        "calendar": "Appointment",
                                         "text-message": "Text message",
-                                        "warranty": "Warranty",
-                                        "truck": "Shipping",
-                                        "money-back-guarantee": "Money back",
+                                        "question-mark": "Question",
+                                        "money-back": "Money back",
                                         "diamond-experts": "Diamond experts",
-                                        "natural-diamond": "Diamond",
+                                        "conflict-free": "Conflict-free diamond",
+                                        "truck": "Shipping",
                                         "repair": "Repair",
-                                        "shine": "Cleaning",
-                                        "question-mark": "Question"
+                                        "shine": "Cleaning"
                                     },
                                     "default_value": false,
                                     "return_format": "value",
@@ -797,5 +793,5 @@
     "active": true,
     "description": "Hero and sections of the Support (Sky Guarantee) page.",
     "show_in_rest": 0,
-    "modified": 1795914079
+    "modified": 1795916948
 }

@@ -13,11 +13,15 @@
  * @param array $args {
  *     @type string $label    Heading over the list, e.g. "The 4Cs".
  *     @type array  $sections Each [ 'id' => anchor, 'label' => link text ].
+ *     @type string $variant  'bar' (Support page): on mobile a full-width bar under
+ *                            the hero that names only the current section.
  * }
  */
 
 $label    = $args['label'] ?? '';
 $sections = $args['sections'] ?? array();
+$is_bar   = 'bar' === ( $args['variant'] ?? '' );
+$prefix   = $is_bar ? '' : $label;
 if ( ! $sections ) {
 	return;
 }
@@ -27,7 +31,7 @@ wp_enqueue_script( 'sky-section-nav' );
 $list_id = wp_unique_id( 'section-nav-' );
 ?>
 
-<nav class="section-nav" aria-label="<?php echo esc_attr( $label ? $label : __( 'On this page', 'sky-jewelry' ) ); ?>" data-section-nav>
+<nav class="section-nav<?php echo $is_bar ? ' section-nav--bar' : ''; ?>" aria-label="<?php echo esc_attr( $label ? $label : __( 'On this page', 'sky-jewelry' ) ); ?>" data-section-nav>
 	<div class="section-nav__panel" id="<?php echo esc_attr( $list_id ); ?>">
 		<?php if ( $label ) : ?>
 			<p class="section-nav__label"><?php echo esc_html( $label ); ?></p>
@@ -41,11 +45,11 @@ $list_id = wp_unique_id( 'section-nav-' );
 		</ul>
 	</div>
 
-	<?php // Mobile only: opens the list above. Its text follows the section being read. ?>
+	<?php // Mobile only: opens the list. Its text follows the section being read. ?>
 	<button class="section-nav__toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $list_id ); ?>">
-		<span class="section-nav__current" data-prefix="<?php echo esc_attr( $label ); ?>">
-			<?php echo esc_html( ( $label ? $label . ': ' : '' ) . $sections[0]['label'] ); ?>
+		<span class="section-nav__current" data-prefix="<?php echo esc_attr( $prefix ); ?>">
+			<?php echo esc_html( ( $prefix ? $prefix . ': ' : '' ) . $sections[0]['label'] ); ?>
 		</span>
-		<?php sky_icon( 'chevron-up' ); ?>
+		<?php sky_icon( $is_bar ? 'chevron-down' : 'chevron-up' ); ?>
 	</button>
 </nav>

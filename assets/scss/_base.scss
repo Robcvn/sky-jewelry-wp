@@ -22,6 +22,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+// Show something on one side of the 1024px switch only.
+.only-mobile {
+  @include desktop {
+    display: none;
+  }
+}
+
+.only-desktop {
+  @include mobile-only {
+    display: none;
+  }
+}
+
 // Anything with the hidden attribute stays hidden, whatever its display style.
 [hidden] {
   display: none !important;
